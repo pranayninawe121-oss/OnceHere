@@ -212,7 +212,7 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
 </head>
 <body>
 <header class="bar">
-  <h1><svg width="34" height="25" viewBox="0 0 34 25" aria-hidden="true"><rect width="34" height="25" rx="5.500" fill="#143F9E"/><rect x="2.700" y="2.700" width="28.600" height="19.600" rx="3" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M17 6.200l4.600 12-4.600-2.500-4.600 2.500z" fill="#fff"/></svg>Once Here</h1>
+  <h1><svg width="34" height="25" viewBox="0 0 34 25" aria-hidden="true"><rect width="34" height="25" rx="5.500" fill="#143F9E"/><rect x="2.700" y="2.700" width="28.600" height="19.600" rx="3" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M17 6.200l4.600 12-4.600-2.500-4.600 2.500z" fill="#fff"/></svg>Once Here</h1><button type="button" class="abtn" popovertarget="aboutapp" aria-label="About Once Here" title="About Once Here"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button>
   <button class="place" id="placeBtn" hidden aria-label="Change place">
     <svg width="13" height="17" viewBox="0 0 13 17" aria-hidden="true"><path fill="currentColor" d="M6.5 0A6.4 6.4 0 0 0 0 6.4C0 11 6.5 17 6.5 17S13 11 13 6.4A6.4 6.4 0 0 0 6.500 0Zm0 8.900a2.400 2.400 0 1 1 0-4.800 2.400 2.400 0 0 1 0 4.800Z"/></svg>
     <span id="placeName"></span>
@@ -990,5 +990,37 @@ addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = inn
   } catch {}
 })();
 </script>
+<!-- About page. Opens without any script, through the popover attribute. -->
+<style>
+.abtn{all:unset;pointer-events:auto;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:inherit;flex:none}.abtn svg{display:block}
+.alink{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;margin-left:12px;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn:focus-visible,.alink:focus-visible,#aboutapp button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html:has(#aboutapp:popover-open){overflow:hidden}
+#aboutapp{--ab:var(--porcelain);--ai:var(--ink);--am:var(--soft);--al:var(--line);--cov:linear-gradient(#2C63D0,#143F9E 40%,#08235F);--coi:#fff;--num:#B3142D;--nui:#fff;--hf:var(--sign);--hw:800;--hs:clamp(56px,16vw,84px);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(640px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ab);color:var(--ai);text-align:left;text-shadow:none;line-height:1.55;font-size:17px;z-index:99}
+#aboutapp::backdrop{background:#000a}
+#aboutapp *{box-sizing:border-box}
+#aboutapp .x{all:unset;border:1px solid var(--al);box-sizing:border-box;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:2;float:right;margin:12px 14px -56px 0;width:44px;height:44px;border-radius:50%;background:var(--ab);color:var(--ai);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px #0003}
+#aboutapp .cover{background:var(--cov);color:var(--coi);padding:max(72px,calc(env(safe-area-inset-top) + 60px)) 24px 30px}
+#aboutapp .cover h2{margin:0;padding-right:20px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:var(--hs);line-height:1;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+#aboutapp .cover p{margin:16px 0 0;max-width:34ch;color:inherit;font-size:20px;line-height:1.4;font-weight:500}
+#aboutapp .txt{padding:8px 24px 44px}
+#aboutapp h3{margin:28px 0 6px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#aboutapp .txt p{margin:0;max-width:60ch;color:inherit;font-size:17px;line-height:1.55}
+#aboutapp ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#aboutapp li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;margin:0;padding:14px 0;border-top:1px solid var(--al);max-width:none}#aboutapp li:first-child{border-top:0}
+#aboutapp li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--num);color:var(--nui);font-weight:700;font-size:17px;line-height:1}
+#aboutapp li strong{font-weight:650;font-size:18px}#aboutapp li span{grid-column:2;color:var(--am);display:block}#aboutapp li b{color:var(--ai);font-weight:600}
+#aboutapp .txt .small{margin-top:10px;color:var(--am);font-size:16px}#aboutapp .small b{color:var(--ai)}#aboutapp .txt .sig{margin-top:30px;padding-top:18px;border-top:1px solid var(--al);color:var(--am)}#aboutapp .sig b{color:var(--ai)}
+@media(min-width:700px){#aboutapp{height:fit-content;max-height:88vh;border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#aboutapp:popover-open{animation:abin .28s cubic-bezier(.2,.8,.2,1)}@keyframes abin{from{opacity:0;transform:translateY(18px)}}}
+.bar{justify-content:flex-start!important}.bar .place{margin-left:auto}.bar .abtn{color:var(--accent);margin-left:-8px;flex:none}
+</style>
+<div id="aboutapp" popover role="dialog" aria-labelledby="aboutapp-t"><button type="button" class="x" popovertarget="aboutapp" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="cover"><h2 id="aboutapp-t">Once Here</h2><p>One true story a day: something that happened on today’s date, as close as possible to where you are.</p></div>
+<div class="txt"><h3>Why we built it</h3><p>We walk past history every day without noticing. We wanted a small daily surprise that makes your own surroundings more interesting, without another endless feed.</p>
+<h3>The problem it solves</h3><p>History apps give you long lists about faraway places. Once Here picks a single story that is about today and about here, and shows you the way to it.</p>
+<h3>How to use it</h3><ol><li><strong>Share where you are</strong><span>Tap <b>Use my location</b>, or choose a city.</span></li><li><strong>Unveil the story</strong><span>The curtain opens and shows what happened, and how long ago.</span></li><li><strong>Go and see it</strong><span><b>Take me there</b> opens the way on a map.</span></li><li><strong>Come back tomorrow</strong><span>There is a new story every day. Add the app to your home screen to find it quickly.</span></li></ol>
+<h3>Good to know</h3><p class="small">Stories come from Wikipedia and Wikidata. If nothing happened close by on this date, the story can be from further away. Your location stays on your device and is rounded to about 1 km before we search with it.</p>
+<p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
 </body>
 </html>
