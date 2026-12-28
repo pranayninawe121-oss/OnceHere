@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Once Here</title>
 <meta name="description" content="One true story a day: what happened on today's date, closest to where you are.">
-<meta name="theme-color" content="#DCE6F2">
+<meta name="theme-color" content="#EBF1F9" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0D1830" media="(prefers-color-scheme:dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-title" content="Once Here">
+<meta property="og:title" content="Once Here">
+<meta property="og:description" content="One true story a day: what happened on today's date, closest to where you are.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='5' width='30' height='22' rx='4' fill='%23123E9A'/%3E%3Crect x='3.5' y='7.5' width='25' height='17' rx='2' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3Cpath d='M16 10.5l4.5 9.5-4.5-2-4.5 2z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
@@ -22,21 +29,27 @@
   --sign:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
   --text:"Sofia Sans",system-ui,sans-serif;
   --top:37svh;
+  --ground:#DCE6F2; --space:linear-gradient(#DCE6F2,#BFD1EA); --haze:235,241,249; --chip:#fff; --chip-ink:#143F9E; --accent:#143F9E; --year:#B3142D;
 }
+@media (prefers-color-scheme:dark){:root{
+  --porcelain:#121D38; --ink:#EAF0FB; --soft:#A9B8D6; --line:#2C3B60; --ground:#0F1A34; --space:linear-gradient(#0D1830,#0A1226); --haze:13,24,48;
+  --chip:#1D2C52; --chip-ink:#DCE7FF; --accent:#9DBDFF; --year:#FF8A97;
+}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#DCE6F2;color:var(--ink);font:400 18px/1.58 var(--text);overflow-x:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.58 var(--text);overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
 
 /* Map: the city as a plaster model, behind everything */
-.map{position:fixed;inset:0;background:#DCE6F2}
+.map{position:fixed;inset:0;background:var(--space)}
 #map{position:absolute;inset:0}
 .mapnote{position:absolute;top:110px;left:24px;right:24px;margin:0;text-align:center;color:var(--soft);font-size:16px}
 .maplibregl-ctrl-top-right{top:calc(60px + env(safe-area-inset-top))!important}
-.maplibregl-ctrl-attrib{font:11px/1.6 var(--text)!important;background:rgba(245,248,252,.78)!important}
+.maplibregl-ctrl-attrib{font:11px/1.6 var(--text)!important;background:rgba(var(--haze),.78)!important;color:var(--soft)}
+.maplibregl-ctrl-attrib a{color:var(--soft)!important}
 .pin.me i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--enamel);box-shadow:0 2px 5px rgba(8,35,95,.4)}
 .pin b{display:block;width:max-content;max-width:180px;padding:5px 11px 4px;border-radius:4px;font:700 19px/1.08 var(--sign);text-align:center}
 .pin.me b{position:absolute;top:-3px;left:26px;background:#fff;color:var(--enamel-deep);padding:3px 8px 2px;font-size:17px}
@@ -47,16 +60,17 @@ button{cursor:pointer}
 
 /* Top bar */
 .bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(10px + env(safe-area-inset-top)) 14px 24px 16px;background:linear-gradient(rgba(235,241,249,.96) 30%,rgba(235,241,249,0));pointer-events:none}
+  padding:calc(10px + env(safe-area-inset-top)) 14px 24px 16px;background:linear-gradient(rgba(var(--haze),.96) 30%,rgba(var(--haze),0));pointer-events:none}
 .bar>*{pointer-events:auto}
-.bar h1{display:flex;align-items:center;gap:9px;margin:0;font:800 32px/1 var(--sign);color:var(--enamel);white-space:nowrap}
+.bar h1{display:flex;align-items:center;gap:9px;margin:0;font:800 32px/1 var(--sign);color:var(--accent);white-space:nowrap}
 .bar h1 svg{display:block;margin-top:-3px}
-.place,.look{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:#fff;color:var(--enamel);font-weight:650;font-size:16px;box-shadow:0 1px 2px rgba(8,35,95,.22),0 5px 14px -4px rgba(8,35,95,.28)}
+.place,.look{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--chip);color:var(--chip-ink);font-weight:650;font-size:16px;box-shadow:0 1px 2px rgba(8,35,95,.22),0 5px 14px -4px rgba(8,35,95,.28)}
 .place span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .place svg{flex:none}
 .pin.me.flip b{left:auto;right:26px}
-.look{position:absolute;right:0;bottom:calc(100% + 14px)}
-.look.left{right:auto;left:0}
+.row{position:absolute;right:0;bottom:calc(100% + 14px);display:flex;gap:9px}
+.row.left{right:auto;left:0;flex-direction:row-reverse}
+.round{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--chip);color:var(--chip-ink);box-shadow:0 1px 2px rgba(8,35,95,.22),0 5px 14px -4px rgba(8,35,95,.28)}
 
 .col{position:relative;z-index:2;padding-top:var(--top);pointer-events:none}
 .col>*{pointer-events:auto}
@@ -92,7 +106,7 @@ button{cursor:pointer}
 .way svg{flex:none;width:46px;height:46px}
 .way svg g{transform-origin:20px 20px;transition:transform 1.5s cubic-bezier(.3,1.7,.45,1) .5s}
 .way strong{display:block;font:850 36px/.95 var(--sign)}
-.way span{display:block;font-size:16px;line-height:1.25;color:var(--ink)}
+.way span{display:block;font-size:16px;line-height:1.25;color:#14203B}
 
 /* The curtain in front of the plaque */
 .veil{position:relative;z-index:4;min-height:392px;color:#fff}
@@ -102,7 +116,7 @@ button{cursor:pointer}
 .said .year{font-size:clamp(110px,36vw,150px)}
 .veil.open{position:absolute;inset:0;min-height:0;pointer-events:none}
 .veil.open .said{opacity:0}
-.sub{margin:12px auto 0;max-width:31ch;font-size:18px;line-height:1.4;text-wrap:pretty}
+.sub{margin:12px auto 0;max-width:31ch;font-size:18px;line-height:1.4;text-wrap:balance}
 .acts{display:grid;gap:11px;margin-top:22px}
 .btn{min-height:54px;padding:8px 22px;border-radius:8px;border:2px solid #fff;background:#fff;color:var(--enamel);font:750 25px/1.1 var(--sign);text-decoration:none;text-shadow:none;display:inline-flex;align-items:center;justify-content:center}
 .said .btn{color:#8A0F24}
@@ -112,43 +126,63 @@ button{cursor:pointer}
 
 /* The story */
 .story{position:relative;margin-top:26px;padding:0 0 calc(34px + env(safe-area-inset-bottom));background:var(--porcelain);border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -8px 26px -8px rgba(8,35,95,.3)}
-.story figure{position:relative;margin:0;background:#0E3183}
+.story figure{position:relative;margin:0;background:linear-gradient(120deg,#0E3183,#2B60CB)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom:focus-visible{outline-offset:-5px;outline-color:#fff}
+.story img{opacity:0;transition:opacity .5s}.story img.in{opacity:1}
 .story img{display:block;width:100%;height:auto;min-height:240px;max-height:min(66svh,520px);object-fit:cover;object-position:50% 28%}
 .story figcaption{position:absolute;right:10px;bottom:10px}
 .story figcaption a{display:block;padding:5px 11px;border-radius:14px;background:rgba(8,24,62,.76);color:#fff;font-size:13px;line-height:1.4;text-decoration:none}
 .inner{padding:26px 22px 0;max-width:64ch}
 .span{margin:0 0 28px}
 .span svg{display:block;width:100%;height:34px;overflow:visible}
-.span div{display:flex;justify-content:space-between;align-items:baseline;font:750 22px/1 var(--sign);color:var(--enamel)}
-.span div b{font:inherit;color:var(--signal)}
+.span div{display:flex;justify-content:space-between;align-items:baseline;font:750 22px/1 var(--sign);color:var(--accent)}
+.span div b{font:inherit;color:var(--year)}
 .span div strong{font:850 30px/1 var(--sign);color:var(--ink)}
 .story h2{margin:0 0 12px;font:800 43px/.98 var(--sign);text-wrap:balance}
 .story p{margin:0 0 .95em;text-wrap:pretty}
 #body p:first-child{font-size:21px;line-height:1.5}
-.story a{color:var(--enamel);text-underline-offset:3px}
+.story a{color:var(--accent);text-underline-offset:3px}
 .story figcaption a{color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 28px}
-.tools .btn{flex:1 1 150px;border-color:var(--enamel)}
-.tools .btn.main{background:var(--enamel);color:#fff}
-.end{padding:16px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--soft)}
+.tools .btn{flex:1 1 150px;border-color:var(--accent);background:none;color:var(--accent)}
+.tools .btn.main{background:var(--enamel);border-color:var(--enamel);color:#fff}
+.end{padding:18px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--soft)}
+.next{margin:0 0 14px!important;font:750 27px/1.1 var(--sign);color:var(--ink)}
+.keep{margin:0 0 16px;display:grid;gap:8px;justify-items:start}
+.keep p{margin:0!important}
+.keep .btn{min-height:46px;font-size:21px;border-color:var(--accent);background:none;color:var(--accent)}
 .end p{margin:0 0 .5em}
 
 /* City search */
-dialog{width:min(480px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 32px));margin:16px auto auto;padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(11,42,110,.55)}
+dialog{width:min(480px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 32px));margin:16px auto auto;padding:0;border:0;border-radius:16px;background:var(--porcelain);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:drop .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+dialog::backdrop{background:rgba(6,16,42,.66)}
 .dlg{padding:18px 18px 16px}
 .dlg header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .dlg h2{margin:0;font:700 29px/1.1 var(--sign)}
 .x{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;font-size:28px;line-height:1;color:var(--soft)}
 .msg{margin:8px 0 0;font-size:16px;line-height:1.4}
 .dlg label{display:block;margin:14px 0 5px;font-weight:600;font-size:15px}
-.dlg input{width:100%;height:52px;padding:0 14px;border:2px solid var(--enamel);border-radius:7px;background:#fff;font-size:18px}
+.dlg input{width:100%;height:52px;padding:0 14px;border:2px solid var(--accent);border-radius:8px;background:var(--ground);font-size:18px}
 .hits{list-style:none;margin:8px 0 0;padding:0}
 .hits button{width:100%;min-height:54px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;line-height:1.3}
-.hits button:hover{background:var(--porcelain)}
+.hits button:hover{background:var(--ground)}
+.hits h3{margin:16px 6px 2px;font-size:15px;font-weight:600;color:var(--soft)}
 .hits small{display:block;font-size:14px;color:var(--soft)}
-.gps{margin-top:14px;width:100%;border-color:var(--enamel)}
-.toast{position:fixed;z-index:9;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 18px;border-radius:6px;background:var(--ink);color:#fff;font-size:16px}
+.gps{margin-top:16px;width:100%;border-color:var(--enamel);background:var(--enamel);color:#fff}
+.card{display:block;width:100%;aspect-ratio:4/5;margin-top:12px;border-radius:10px;background:var(--ground)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two .btn{border-color:var(--accent);background:none;color:var(--accent)}
+.two .btn.main{background:var(--enamel);border-color:var(--enamel);color:#fff}
+.two .btn.main:only-child,.two .wide{grid-column:1/-1}
+#shareDlg{width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 32px)}
+#photoDlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#070F22}
+#photoDlg img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#photoDlg .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;margin:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+.hear{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.toast{position:fixed;z-index:9;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 18px;border-radius:6px;background:#14203B;color:#fff;font-size:16px}
 
 @media (min-width:900px){
   .bar{padding:22px 32px 40px 40px}
@@ -162,12 +196,12 @@ dialog::backdrop{background:rgba(11,42,110,.55)}
   .head{font-size:41px}.head[data-len="m"]{font-size:35px}.head[data-len="l"]{font-size:29px}.head[data-len="xl"]{font-size:24px}
   .veil{min-height:440px}.said{padding:58px 48px 44px}.said .head{font-size:46px}.said .year{font-size:180px}
   .post{margin:10px 24px 0}
-  .look,.look.left{position:fixed;left:auto;right:32px;bottom:44px}
+  .row,.row.left{position:fixed;left:auto;right:32px;bottom:44px;flex-direction:row}
   .story{margin-bottom:40px;border-radius:14px;box-shadow:0 20px 40px -14px rgba(8,35,95,.4)}
   .inner{padding:30px 34px 0}
   dialog{margin:auto}
-  .btn:hover{background:#E3EBF8}.said .btn.line:hover{background:rgba(74,4,18,.8)}.tools .btn.main:hover{background:var(--enamel-deep)}
-  .place:hover,.look:hover{background:#E9F0FA}
+  .said .btn:hover{background:#FBE9EC}.said .btn.line:hover{background:rgba(74,4,18,.8)}.tools .btn.main:hover{background:var(--enamel-deep)}
+  .place:hover,.look:hover,.round:hover{filter:brightness(1.06) saturate(1.2)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -188,7 +222,10 @@ dialog::backdrop{background:rgba(11,42,110,.55)}
 
 <main class="col">
   <div class="stage" id="stage">
-    <button class="look" id="look" hidden></button>
+    <div class="row" id="row" hidden>
+      <button class="round" id="share2" aria-label="Share this story"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.500V2.500M6 6l4-3.800L14 6M4 9.500v8h12v-8"/></svg></button>
+      <button class="look" id="look" hidden></button>
+    </div>
     <article class="plaque wait" id="plaque">
       <div class="face">
         <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
@@ -215,7 +252,7 @@ dialog::backdrop{background:rgba(11,42,110,.55)}
     <div><strong id="dist"></strong><span id="dir"></span></div>
   </div></div>
   <section class="story" id="story" hidden>
-    <figure id="fig" hidden><img id="img" alt=""><figcaption><a id="credit" target="_blank" rel="noopener">Image source and licence</a></figcaption></figure>
+    <figure id="fig" hidden><button class="zoom" id="zoom" aria-label="See the whole photo"><img id="img" alt=""></button><figcaption><a id="credit" target="_blank" rel="noopener">Image source and licence</a></figcaption></figure>
     <div class="inner">
       <div class="span"><div><b id="spanY"></b><strong id="spanN"></strong><span>Today</span></div><svg id="ruler" aria-hidden="true"></svg></div>
       <h2 id="title"></h2>
@@ -225,8 +262,9 @@ dialog::backdrop{background:rgba(11,42,110,.55)}
         <button class="btn" id="share">Share this story</button>
       </div>
       <div class="end">
+        <p class="next" id="next"></p>
+        <div class="keep" id="keep" hidden><p id="keepText"></p><button class="btn" id="keepBtn" hidden>Add to home screen</button></div>
         <p id="source"></p>
-        <p>There is one story a day. The next one is unveiled at midnight.</p>
       </div>
     </div>
   </section>
@@ -243,6 +281,15 @@ dialog::backdrop{background:rgba(11,42,110,.55)}
     <button class="btn gps" id="dlgGps">Use my location</button>
   </div>
 </dialog>
+<dialog id="shareDlg" aria-labelledby="shareT">
+  <div class="dlg">
+    <header><h2 id="shareT">Share this plaque</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <img class="card" id="card" alt="">
+    <div class="two"><button class="btn main wide" id="shareGo">Share</button><button class="btn" id="shareSave">Save image</button><button class="btn" id="shareCopy">Copy text</button></div>
+  </div>
+</dialog>
+<dialog id="photoDlg" aria-label="Photo"><img id="photo" alt=""><button class="x" data-close aria-label="Close">×</button></dialog>
+<div class="hear" id="hear" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -265,6 +312,7 @@ const STORE = 'near-me:v1';
 /* ───────────── Helpers ───────────── */
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const night = matchMedia('(prefers-color-scheme:dark)');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const pad = n => String(n).padStart(2, '0');
 const rad = x => x * Math.PI / 180;
@@ -438,7 +486,7 @@ async function findStory(me, day) {
     }), 6000);
     const p = r.query?.pages?.[0];
     if (p?.extract) s.extract = p.extract;
-    if (p?.thumbnail) { s.img = p.thumbnail.source; s.imgPage = `https://${s.lang}.wikipedia.org/wiki/File:${encodeURIComponent(p.pageimage)}`; }
+    if (p?.thumbnail) { s.img = p.thumbnail.source; if (p.thumbnail.width) s.ratio = `${p.thumbnail.width}/${p.thumbnail.height}`; s.imgPage = `https://${s.lang}.wikipedia.org/wiki/File:${encodeURIComponent(p.pageimage)}`; }
   } catch (e) { console.warn('Article unavailable:', e); }
   return s;
 }
@@ -466,29 +514,57 @@ function loadMap() {
     map.addControl(new maplibregl.AttributionControl({compact: false}), innerWidth < 900 ? 'top-right' : 'bottom-right');
     await new Promise((ok, no) => { map.once('style.load', ok); map.once('error', e => { if (!map.isStyleLoaded()) no(e.error); }); setTimeout(() => no(new Error('Map timed out')), 15000); });
     try { map.setProjection({type: 'globe'}); } catch {} // far-off stories arc across a globe; close up it is a normal map
-    const layers = map.getStyle().layers, paint = (id, k, v) => { try { map.setPaintProperty(id, k, v); } catch {} };
-    const tint = {background: '#DFE7F1', water: '#8FB2DE', waterway: '#8FB2DE', park: '#CFE0DC', landcover_wood: '#C9DCD8', landuse_residential: '#DAE3EF', building: '#EEF3F9'};
-    for (const l of layers) {
-      if (tint[l.id]) paint(l.id, `${l.type}-color`, tint[l.id]);
-      else if (l.type === 'line' && /^highway.*(inner|minor|path)/.test(l.id)) paint(l.id, 'line-color', '#FFFFFF');
-      else if (l.type === 'symbol' && /^label|^highway-name/.test(l.id)) paint(l.id, 'text-color', '#3B4C70');
-    }
-    const b = layers.find(l => l.id === 'building'), words = layers.find(l => l.type === 'symbol')?.id;
-    if (b) try { // white plaster blocks, rising as you come closer
+    const layers = map.getStyle().layers, b = layers.find(l => l.id === 'building'), words = layers.find(l => l.type === 'symbol')?.id;
+    if (b) try { // plaster blocks, rising as you come closer
       map.addLayer({id: 'model', type: 'fill-extrusion', source: b.source, 'source-layer': b['source-layer'], minzoom: 13, filter: ['!=', ['get', 'hide_3d'], true], paint: {
-        'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, '#E6EEFB', 60, '#F2F6FF'],
         'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13.4, 0, 15, ['coalesce', ['get', 'render_height'], 6]],
         'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 13.4, 0, 15, ['coalesce', ['get', 'render_min_height'], 0]],
         'fill-extrusion-vertical-gradient': true}}, words);
-      map.setLight({anchor: 'map', color: '#ffffff', intensity: .42, position: [1.4, 215, 42]});
-      map.setSky({'sky-color': '#B7CDEB', 'horizon-color': '#EAF1FA', 'fog-color': '#E4ECF6', 'fog-ground-blend': .55, 'horizon-fog-blend': .7, 'sky-horizon-blend': .8});
     } catch (e) { console.warn('Flat map only:', e); }
     map.addSource('way', {type: 'geojson', data: lineOf([])});
     map.addLayer({id: 'way-edge', type: 'line', source: 'way', layout: {'line-cap': 'round'}, paint: {'line-color': '#fff', 'line-width': 9}});
     map.addLayer({id: 'way', type: 'line', source: 'way', layout: {'line-cap': 'round'}, paint: {'line-color': '#143F9E', 'line-width': 4.5}});
+    paintMap();
+    map.on('dragstart', () => spinning = 0);
     return map;
-  })().catch(e => { console.warn('Map unavailable:', e); $('mapNote').hidden = false; $('map').hidden = true; return null; });
+  })().catch(e => { console.warn('Map unavailable:', e); $('mapNote').hidden = false; $('map').hidden = true; try { map?.remove(); } catch {} map = null; return null; });
 }
+/* Day and night versions of the model */
+function paintMap() {
+  if (!map) return;
+  const n = night.matches, set = (id, k, v) => { try { map.setPaintProperty(id, k, v); } catch {} };
+  const c = n ? {land: '#16233F', water: '#2B57A0', green: '#1A3042', lived: '#1A2947', road: '#3C5080', text: '#CBD8F2', halo: '#101B35', low: '#33456F', high: '#5A71A6', line: '#9DBDFF', edge: '#0D1830'}
+              : {land: '#DFE7F1', water: '#8FB2DE', green: '#CFE0DC', lived: '#DAE3EF', road: '#FFFFFF', text: '#3B4C70', halo: '#FFFFFF', low: '#E6EEFB', high: '#F2F6FF', line: '#143F9E', edge: '#FFFFFF'};
+  const tint = {background: c.land, water: c.water, waterway: c.water, park: c.green, landcover_wood: c.green, landcover_ice_shelf: c.lived, landcover_glacier: c.lived, landuse_residential: c.lived, building: c.lived, road_area_pier: c.land, road_pier: c.land};
+  for (const l of map.getStyle().layers) {
+    if (tint[l.id]) { set(l.id, `${l.type}-color`, tint[l.id]); if (l.id === 'building') set(l.id, 'fill-outline-color', c.lived); }
+    else if (l.type === 'line' && !/^way/.test(l.id) && (n || /^highway.*(inner|minor|path)/.test(l.id))) set(l.id, 'line-color', /^boundary/.test(l.id) ? '#6A7FB0' : /casing/.test(l.id) ? c.land : c.road);
+    else if (l.type === 'fill' && n && /^aeroway/.test(l.id)) set(l.id, 'fill-color', c.road);
+    else if (l.type === 'symbol') { set(l.id, 'text-color', c.text); set(l.id, 'text-halo-color', c.halo); }
+  }
+  set('background', 'background-color', ['interpolate', ['linear'], ['zoom'], 4, n ? '#33477A' : '#FBFCFE', 8, c.land]); // from afar, land stands out against space
+  set('model', 'fill-extrusion-color', ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, c.low, 60, c.high]);
+  set('way', 'line-color', c.line); set('way-edge', 'line-color', c.edge);
+  try {
+    map.setLight({anchor: 'map', color: '#ffffff', intensity: n ? .3 : .42, position: [1.4, 215, 42]});
+    map.setSky(n ? {'sky-color': '#0B1530', 'horizon-color': '#2A3F70', 'fog-color': '#16233F', 'fog-ground-blend': .55, 'horizon-fog-blend': .7, 'sky-horizon-blend': .8}
+                 : {'sky-color': '#B7CDEB', 'horizon-color': '#EAF1FA', 'fog-color': '#E4ECF6', 'fog-ground-blend': .55, 'horizon-fog-blend': .7, 'sky-horizon-blend': .8});
+  } catch {}
+}
+night.addEventListener('change', paintMap);
+/* Before we know where you are: a globe turning behind the curtain */
+let spinning = 0;
+async function turnGlobe() {
+  const mine = spinning = Math.random();
+  if (!await loadMap() || spinning !== mine) return;
+  const wide = innerWidth >= 900, padding = wide ? {left: 560, right: 0, top: 0, bottom: 0} : {left: 0, right: 0, top: 0, bottom: innerHeight * .2};
+  let lon = -new Date().getTimezoneOffset() / 4, last = 0;
+  map.jumpTo({center: [lon, 32], zoom: Math.log2((wide ? Math.min(innerHeight * .4, (innerWidth - 560) * .42) : Math.min(innerWidth * .56, 300)) * 2 * Math.PI / 512 * Math.cos(rad(32))), pitch: 0, bearing: 0, padding});
+  if (calm) return;
+  const go = t => { if (spinning !== mine) return; if (last) map.setCenter([lon += Math.min(60, t - last) * .004, 32]); last = t; requestAnimationFrame(go); };
+  requestAnimationFrame(go);
+}
+
 const lineOf = c => ({type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: c}});
 /* Great-circle path, kept continuous across the date line */
 function arc(a, b, n = 64) {
@@ -508,7 +584,7 @@ function pin(cls, text, at) {
   el.className = 'pin ' + cls; b.textContent = text; el.append(b, i);
   pins.push(new maplibregl.Marker({element: el, anchor: cls === 'event' ? 'bottom' : 'center'}).setLngLat(at).addTo(map));
 }
-function clearMap() { cancelAnimationFrame(anim); map?.stop(); pins.forEach(p => p.remove()); pins = []; map?.getSource('way')?.setData(lineOf([])); $('look').hidden = true; }
+function clearMap() { spinning = 0; cancelAnimationFrame(anim); map?.stop(); pins.forEach(p => p.remove()); pins = []; map?.getSource('way')?.setData(lineOf([])); }
 /* The part of the map that the plaque leaves free */
 const free = () => innerWidth >= 900 ? {left: 560, right: 0, top: 80, bottom: 0} : {left: 0, right: 0, top: 84, bottom: innerHeight * .63};
 /* Fit the whole line into that area. Measured on screen, so it holds for globe and flat map alike. */
@@ -548,8 +624,9 @@ async function drawMap(me, s, still) {
   scene = {path, end, turn: (bearing(me, s) + 540) % 360 - 180};
   seeWay(0);
   const west = bearing(me, s) > 180; // keep your label and the button clear of the line
-  pin('me' + (west ? '' : ' flip'), me.name || 'You', path[0]); $('look').classList.toggle('left', west);
+  pin('me' + (west ? '' : ' flip'), me.name || 'You', path[0]); $('row').classList.toggle('left', west);
   const land = () => { pin('event', s.spot.length > 44 ? s.spot.slice(0, 42).trim() + '…' : s.spot, end); $('look').hidden = false; };
+  $('look').hidden = true;
   const src = map.getSource('way');
   if (calm || still) { src.setData(lineOf(path)); return land(); }
   const t0 = performance.now() + 500, step = now => {
@@ -624,7 +701,7 @@ function face({date, year, head, sub, acts, fine, moving}) {
   $('acts').hidden = !acts; $('acts').replaceChildren(...(acts || []).map(([t, fn], i) => {
     const b = document.createElement('button'); b.className = 'btn' + (i ? ' line' : ''); b.textContent = t; b.onclick = fn; return b;
   }));
-  $('plaque').classList.add('wait'); $('plaque').hidden = true; $('post').hidden = $('story').hidden = true;
+  $('plaque').classList.add('wait'); $('plaque').hidden = true; $('post').hidden = $('story').hidden = $('row').hidden = true;
   cloth.close(moving);
 }
 function setYear(e, y) { e.textContent = Math.abs(y); if (y < 0) { const s = document.createElement('small'); s.textContent = 'BC'; e.append(s); } }
@@ -642,7 +719,7 @@ function showIntro() {
   face({date: dayOf().label, head: 'Something happened near you on this day.', sub: 'Share your location to unveil the closest story from history. There is a new one every day.',
     acts: [['Use my location', locate], ['Choose a city instead', () => openSearch()]],
     fine: 'Your location is saved only on this device. It is rounded to about 1 km before we search with it.'});
-  loadMap();
+  turnGlobe();
 }
 function showLooking(me, day) {
   face({date: day.label, year: day.year, head: me.name ? `Looking around ${me.name}` : 'Looking around you', sub: `Going back through the years, ${miles ? '60 miles' : '100 km'} in every direction.`, moving: true});
@@ -657,11 +734,12 @@ function showStory(me, s, day) {
   const mins = Math.max(1, Math.round(d * 1.3 / 4.8 * 60)), how = d < 4 ? `, ${mins} min on foot` : '';
   $('dir').textContent = d < .05 ? (me.name ? `in the middle of ${me.name}` : 'where you are now') : `${compass(b)} of ${from}${how}`;
   $('post').classList.toggle('west', b > 180);
-  $('plaque').hidden = $('post').hidden = false; $('plaque').classList.remove('wait');
+  $('plaque').hidden = $('post').hidden = $('row').hidden = false; $('plaque').classList.remove('wait');
   $('needle').style.transform = 'rotate(0deg)';
   requestAnimationFrame(() => requestAnimationFrame(() => $('needle').style.transform = `rotate(${b > 180 ? b - 360 : b}deg)`));
   const id = spotKey(me, day), seen = store.get().seen === id; // the unveiling happens once per story
   cloth.part(seen); store.set({seen: id});
+  if (!seen) { navigator.vibrate?.(14); $('hear').textContent = `${day.label} ${s.year}. ${s.head} ${$('dist').textContent} ${$('dir').textContent}.`; }
   $('spanY').textContent = s.year < 0 ? `${-s.year} BC` : s.year; $('spanN').textContent = `${ago.toLocaleString('en')} ${ago === 1 ? 'year' : 'years'}`; ruler(s.year, day.year);
 
   $('title').textContent = s.title;
@@ -670,7 +748,7 @@ function showStory(me, s, day) {
   $('body').replaceChildren(...paras.map(t => { const p = document.createElement('p'); p.textContent = t; p.lang = s.lang || 'en'; return p; }));
   if (d > RADIUS_KM) { const p = document.createElement('p'); p.textContent = s.complete ? 'Nothing closer is on record for this date.' : 'Local records couldn\'t be reached, so something closer may exist. Open the app again later to check.'; $('body').append(p); }
   $('fig').hidden = !safeUrl(s.img);
-  if (safeUrl(s.img)) { $('img').onerror = () => $('fig').hidden = true; $('img').src = s.img; $('img').alt = s.title; $('credit').href = s.imgPage || article(s); }
+  if (safeUrl(s.img)) { $('img').onerror = () => $('fig').hidden = true; $('img').classList.remove('in'); $('img').onload = () => $('img').classList.add('in'); $('img').style.aspectRatio = s.ratio || ''; $('img').src = s.img; $('img').alt = s.title; $('credit').href = s.imgPage || article(s); }
   $('walk').hidden = d > RADIUS_KM;
   $('walk').href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
   const a = document.createElement('a'); a.href = article(s); a.target = '_blank'; a.rel = 'noopener';
@@ -684,17 +762,19 @@ const article = s => s.page ? `https://${s.lang}.wikipedia.org/wiki/${encodeURIC
 /* ───────────── Flow ───────────── */
 const spotKey = (me, day) => `${day.key}@${me.lat.toFixed(2)},${me.lon.toFixed(2)}`;
 function remember(me, day, s) {
-  const today = dayOf().key, old = Object.entries(store.get().stories || {}).filter(([k]) => k.slice(0, 10) >= today).slice(-3);
+  const old = Object.entries(store.get().stories || {}).filter(([k]) => k !== spotKey(me, day)).sort(([a], [b]) => a < b ? -1 : 1).slice(-4);
   store.set({stories: {...Object.fromEntries(old), [spotKey(me, day)]: s}});
 }
 async function run(me) {
   const turn = ++job, day = dayOf();
-  store.set({me});
+  const past = (store.get().places || []).filter(p => p.name !== me.name);
+  store.set({me, places: me.name ? [me, ...past].slice(0, 4) : past});
   $('placeName').textContent = me.name || 'Near you'; $('placeBtn').hidden = false;
   $('placeBtn').setAttribute('aria-label', `${me.name || 'Near you'}. Change place`);
   const kept = store.get().stories?.[spotKey(me, day)];
   if (kept) { showStory(me, kept, day); return prepareTomorrow(me, turn); }
-  shown++; clearMap(); showLooking(me, day); loadMap();
+  shown++; clearMap(); showLooking(me, day);
+  loadMap().then(m => { if (m && turn === job && !current) m.easeTo({center: [me.lon, me.lat], zoom: 9, pitch: 0, bearing: 0, padding: free(), duration: calm ? 0 : 2500}); });
   const slow = setTimeout(() => { if (turn === job) $('sub').textContent = 'Still looking. The archives are slow to answer right now.'; }, 5000);
   try {
     const s = await findStory(me, day);
@@ -706,9 +786,16 @@ async function run(me) {
     console.warn(e);
     face(e.message === 'none' && !e.offline
       ? {date: day.label, head: 'No recorded story for this date.', sub: 'Try another place, or come back tomorrow.', acts: [['Choose a city', () => openSearch()]]}
-      : {date: day.label, head: "Couldn't reach the archives.", sub: 'Check your connection, then try again.', acts: [['Try again', () => run(me)], ['Choose a city', () => openSearch()]]});
+      : {date: day.label, head: "Couldn't reach the archives.", sub: navigator.onLine === false ? 'You are offline. Connect to unveil today\'s story.' : 'Check your connection, then try again.', acts: [['Try again', () => run(me)], lastStory() ? ['Open your last story', openLast] : ['Choose a city', () => openSearch()]]});
   } finally { clearTimeout(slow); }
 }
+/* Offline on a new day: the most recent story is still here */
+function lastStory() { return Object.entries(store.get().stories || {}).filter(([k]) => k.slice(0, 10) < dayOf().key).sort(([a], [b]) => a < b ? 1 : -1)[0]; }
+function openLast() {
+  const [k, s] = lastStory(), [y, m, d] = k.slice(0, 10).split('-').map(Number), [lat, lon] = k.slice(11).split(',').map(Number), me = store.get().me;
+  showStory(me && Math.abs(me.lat - lat) < .02 && Math.abs(me.lon - lon) < .02 ? me : {lat, lon}, s, mk(new Date(y, m - 1, d), y));
+}
+addEventListener('online', () => { if (map) return; mapReady = null; $('mapNote').hidden = true; $('map').hidden = false; $('map').replaceChildren(); if (current) drawMap(current.me, current.s, true); });
 /* Fetch tomorrow's story quietly, so the next visit opens straight onto it */
 async function prepareTomorrow(me, turn) {
   if (location.search.includes('date=') || navigator.connection?.saveData) return;
@@ -733,49 +820,159 @@ async function locate() {
 let qTimer, qTurn = 0;
 function openSearch(msg) {
   $('dlgMsg').hidden = !msg; $('dlgMsg').textContent = msg || '';
-  $('dlgGps').hidden = !!msg; $('q').value = ''; $('hits').replaceChildren(); $('qMsg').textContent = '';
+  $('dlgGps').hidden = !!msg; $('q').value = ''; $('qMsg').textContent = ''; recents();
   $('dlg').showModal(); $('q').focus();
+}
+const pick = p => { $('dlg').close(); scrollTo(0, 0); run(p); };
+function option(name, note, place) {
+  const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
+  b.textContent = name; s.textContent = note || ''; if (note) b.append(s); b.onclick = () => pick(place); li.append(b); return li;
+}
+function recents() {
+  const list = (store.get().places || []).filter(p => p.name !== store.get().me?.name), h = document.createElement('h3'); h.textContent = 'Recent places';
+  $('hits').replaceChildren(...(list.length ? [h, ...list.map(p => option(p.name, p.note, p))] : []));
 }
 async function search() {
   const q = $('q').value.trim(), turn = ++qTurn;
-  if (q.length < 2) { $('hits').replaceChildren(); $('qMsg').textContent = ''; return; }
+  if (q.length < 2) { recents(); $('qMsg').textContent = ''; return; }
   try {
     const r = await getJSON('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({name: q, count: 6, language: 'en', format: 'json'}), 8000);
     if (turn !== qTurn) return;
     const list = r.results || [];
     $('qMsg').textContent = list.length ? '' : `No place called “${q}” found. Check the spelling or try a larger town nearby.`;
     $('hits').replaceChildren(...list.map(c => {
-      const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
-      b.textContent = c.name; s.textContent = [c.admin1, c.country].filter((v, i, a) => v && v !== c.name && a.indexOf(v) === i).join(', ');
-      b.append(s); b.onclick = () => { $('dlg').close(); scrollTo(0, 0); run({lat: c.latitude, lon: c.longitude, name: c.name}); };
-      li.append(b); return li;
+      const note = [c.admin1, c.country].filter((v, i, a) => v && v !== c.name && a.indexOf(v) === i).join(', ');
+      return option(c.name, note, {lat: c.latitude, lon: c.longitude, name: c.name, note});
     }));
   } catch { if (turn === qTurn) $('qMsg').textContent = "City search didn't respond. Check your connection and try again."; }
 }
 $('q').oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(search, 250); };
 $('q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('hits').querySelector('button'); f ? f.click() : search(); } };
 $('dlgX').onclick = () => $('dlg').close();
-$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+$('zoom').onclick = () => { $('photo').src = $('img').src; $('photo').alt = $('img').alt; $('photoDlg').showModal(); };
+$('photo').onclick = () => $('photoDlg').close();
 $('dlgGps').onclick = locate;
 $('placeBtn').onclick = () => openSearch();
 
-/* Share: the text names the story and distance, never your position */
+/* Share: the picture and text name the story and distance, never your position or direction */
 let toastT;
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600); }
-$('share').onclick = async () => {
+function shareText() {
   const {me, s, day} = current, d = km(me, s), y = s.year < 0 ? `${-s.year} BC` : s.year;
-  const text = `Once Here. ${day.label} ${y}, ${d < .05 ? 'right here' : `${distText(d)} from ${me.name || 'me'}`}: ${s.head}`, url = location.origin + location.pathname;
+  return `${day.label} ${y}, ${d < .05 ? 'right here' : `${distText(d)} from ${me.name || 'me'}`}: ${s.head}`;
+}
+const siteUrl = () => location.origin + location.pathname;
+/* The city model around the event, without the line that leads back to you */
+function shootMap() {
+  if (!map || view !== 'place' || !map.getLayer('way') || map.getZoom() < 14) return Promise.resolve(null);
+  return new Promise(ok => {
+    const show = v => ['way', 'way-edge'].forEach(l => map.setLayoutProperty(l, 'visibility', v)), end = scene.end;
+    const giveUp = setTimeout(() => { show('visible'); ok(null); }, 1500);
+    show('none');
+    map.once('render', () => {
+      clearTimeout(giveUp);
+      try {
+        const src = map.getCanvas(), c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0);
+        const p = map.project(end), q = src.width / src.clientWidth; ok({c, x: p.x * q, y: p.y * q, q});
+      } catch { ok(null); }
+      show('visible');
+    });
+    map.triggerRepaint();
+  });
+}
+async function makeCard() {
+  const {me, s, day} = current, W = 1080, H = 1350, sign = '"Sofia Sans Extra Condensed","Arial Narrow",sans-serif', text = '"Sofia Sans",sans-serif';
+  await Promise.all([document.fonts.load('850 100px "Sofia Sans Extra Condensed"'), document.fonts.load('500 30px "Sofia Sans"')]).catch(() => {});
+  const shot = await shootMap(), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H;
+  const font = (w, px, f = sign) => g.font = `${w} ${px}px ${f}`;
+  const box = (x, y, w, h, rr) => { g.beginPath(); g.roundRect(x, y, w, h, rr); };
+  const wrap = (t, max) => { const out = ['']; for (const w of t.split(' ')) { const n = out[out.length - 1]; g.measureText(n ? n + ' ' + w : w).width > max && n ? out.push(w) : out[out.length - 1] = n ? n + ' ' + w : w; } return out; };
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, night.matches ? '#0D1830' : '#EBF1F9'); sky.addColorStop(1, night.matches ? '#22375F' : '#B9CCE6'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  /* headline first: it decides how tall the plaque is */
+  let px = 84, lines; do { px -= 3; font(700, px); lines = wrap(s.head, 790); } while (lines.length * px * 1.08 > 330 && px > 40);
+  for (let m = 780, t; m > 300 && (t = wrap(s.head, m)).length === lines.length && Math.max(...t.map(l => g.measureText(l).width)) <= m; m -= 10) lines = t; // even out the lines
+  const pw = 940, x = 70, ph = 470 + lines.length * px * 1.08, y = H - 92 - 150 - ph;
+  if (shot) {
+    const top = Math.max(150, y - 70), w = Math.min(shot.c.width, shot.c.height * W / H, 620 * shot.q, W * (shot.c.height - shot.y) / (H - top)), k = W / w, h = H / k;
+    const sx = Math.max(0, Math.min(shot.c.width - w, shot.x - w / 2)), sy = Math.max(0, Math.min(Math.max(0, shot.c.height - h), shot.y - top / k));
+    g.drawImage(shot.c, sx, sy, w, h, 0, 0, W, H);
+    const fx = (shot.x - sx) * k, fy = (shot.y - sy) * k; font(700, 42); const name = wrap(s.spot, 440).slice(0, 2), fw = Math.max(...name.map(l => g.measureText(l).width)) + 48, fh = name.length * 46 + 22;
+    if (fy - fh - 60 > 0) {
+      const pole = g.createLinearGradient(fx - 6, 0, fx + 6, 0); pole.addColorStop(0, '#fff'); pole.addColorStop(1, '#5E6E8C'); g.fillStyle = 'rgba(8,35,95,.3)'; g.beginPath(); g.ellipse(fx, fy, 26, 10, 0, 0, 7); g.fill(); g.fillStyle = pole; g.fillRect(fx - 6, fy - 70, 12, 72); g.fillStyle = '#B3142D'; box(fx - fw / 2, fy - 70 - fh, fw, fh, 9); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 3; box(fx - fw / 2 + 6, fy - 64 - fh, fw - 12, fh - 12, 5); g.stroke();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; name.forEach((l, i) => g.fillText(l, fx, fy - 70 - fh + 51 + i * 46));
+    }
+  }
+  /* plaque */
+  g.save(); g.shadowColor = 'rgba(5,22,66,.55)'; g.shadowBlur = 60; g.shadowOffsetY = 34; g.fillStyle = '#061A49'; box(x, y + 12, pw, ph, 46); g.fill(); g.restore();
+  const e = g.createRadialGradient(x + pw * .24, y, 20, x + pw * .24, y, pw * 1.05); e.addColorStop(0, '#2B60CB'); e.addColorStop(.5, '#143F9E'); e.addColorStop(1, '#0E3183');
+  g.fillStyle = e; box(x, y, pw, ph, 46); g.fill();
+  g.save(); g.clip(); g.fillStyle = 'rgba(190,212,255,.13)'; g.beginPath(); g.moveTo(x + 560, y); g.lineTo(x + 700, y); g.lineTo(x + 700 - ph * .34, y + ph); g.lineTo(x + 560 - ph * .34, y + ph); g.fill(); g.beginPath(); g.moveTo(x + 730, y); g.lineTo(x + 762, y); g.lineTo(x + 762 - ph * .34, y + ph); g.lineTo(x + 730 - ph * .34, y + ph); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; box(x + 2, y + 2, pw - 4, ph - 4, 44); g.stroke();
+  g.strokeStyle = '#fff'; g.lineWidth = 6; box(x + 27, y + 27, pw - 54, ph - 54, 28); g.stroke();
+  for (const [a, b, t] of [[x + 64, y + 64, .5], [x + pw - 64, y + 64, -.9], [x + 64, y + ph - 64, 1.3], [x + pw - 64, y + ph - 64, .15]]) {
+    const m = g.createRadialGradient(a - 5, b - 6, 2, a, b, 17); m.addColorStop(0, '#FFF0C4'); m.addColorStop(.55, '#C99A3F'); m.addColorStop(1, '#74501A');
+    g.fillStyle = 'rgba(5,22,66,.55)'; g.beginPath(); g.arc(a, b + 2, 21, 0, 7); g.fill(); g.fillStyle = m; g.beginPath(); g.arc(a, b, 16, 0, 7); g.fill();
+    g.strokeStyle = '#5A3D12'; g.lineWidth = 5; g.beginPath(); g.moveTo(a - 11 * Math.cos(t), b - 11 * Math.sin(t)); g.lineTo(a + 11 * Math.cos(t), b + 11 * Math.sin(t)); g.stroke();
+  }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; font(650, 62); g.fillText(day.label, W / 2, y + 112);
+  g.save(); g.shadowColor = 'rgba(4,20,62,.5)'; g.shadowOffsetY = 6; g.shadowBlur = 14; const yr = s.year < 0 ? `${-s.year} BC` : String(s.year); let ys = 350; do { ys -= 10; font(850, ys); } while (g.measureText(yr).width > 770); g.fillText(yr, W / 2, y + 125 + 240 * .97); g.restore();
+  font(700, px); lines.forEach((l, i) => g.fillText(l, W / 2, y + 400 + px * .75 + i * px * 1.08));
+  /* sign */
+  const d = km(me, s), sy = y + ph + 28, sh = 108, shape = o => { g.beginPath(); g.moveTo(x + 40 + o, sy + o); g.lineTo(x + pw - 40 - o, sy + o); g.lineTo(x + pw - 40 - o, sy + sh - o); g.lineTo(x + 40 + o, sy + sh - o); g.closePath(); };
+  g.fillStyle = '#143F9E'; shape(0); g.fill(); g.fillStyle = '#fff'; shape(7); g.fill();
+  g.fillStyle = '#143F9E'; font(850, 70); g.fillText(d < .05 ? 'Right here' : `${distText(d)} from ${me.name ? 'central ' + me.name : 'me'}`, W / 2, sy + 78);
+  /* footer */
+  g.fillStyle = night.matches ? 'rgba(13,24,48,.86)' : 'rgba(235,241,249,.9)'; g.fillRect(0, H - 72, W, 72);
+  g.fillStyle = night.matches ? '#DCE7FF' : '#143F9E'; g.textAlign = 'left'; font(800, 46); g.fillText('Once Here', 70, H - 21); const nameW = g.measureText('Once Here').width; font(500, 25, text); g.fillText(location.host, 70 + nameW + 20, H - 24);
+  if (shot) { g.textAlign = 'right'; font(500, 20, text); g.fillText('OpenFreeMap © OpenMapTiles, OpenStreetMap', W - 70, H - 25); }
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+let cardFile = null;
+async function openShare() {
+  cardFile = null; $('card').removeAttribute('src'); $('shareGo').disabled = $('shareSave').disabled = true;
+  $('shareDlg').showModal();
   try {
-    if (navigator.share) return await navigator.share({text, url});
-    await navigator.clipboard.writeText(`${text}\n${url}`); toast('Story copied');
-  } catch (e) { if (e.name !== 'AbortError') toast("Sharing isn't available in this browser"); }
+    const blob = await makeCard(), {s, day} = current;
+    cardFile = new File([blob], `once-here-${s.year}-${day.mm}-${day.dd}.png`, {type: 'image/png'});
+    if ($('card').dataset.url) URL.revokeObjectURL($('card').dataset.url);
+    $('card').src = $('card').dataset.url = URL.createObjectURL(blob); $('card').alt = `Plaque: ${shareText()}`;
+  } catch (e) { console.warn(e); $('card').alt = "The picture couldn't be made. You can still share the text."; }
+  $('shareGo').hidden = !navigator.share; $('shareGo').disabled = false; $('shareSave').disabled = !cardFile;
+}
+$('share').onclick = $('share2').onclick = openShare;
+$('shareGo').onclick = async () => {
+  const text = shareText(), url = siteUrl();
+  try { cardFile && navigator.canShare?.({files: [cardFile]}) ? await navigator.share({files: [cardFile], text: `${text}\n${url}`}) : await navigator.share({text, url}); $('shareDlg').close(); }
+  catch (e) { if (e.name !== 'AbortError') toast("Sharing didn't work. Try Save image instead."); }
 };
+$('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('card').dataset.url; a.download = cardFile.name; a.click(); };
+$('shareCopy').onclick = async () => { try { await navigator.clipboard.writeText(`${shareText()}\n${siteUrl()}`); $('shareDlg').close(); toast('Text copied'); } catch { toast("Copying isn't allowed in this browser"); } };
+
+/* Countdown to the next unveiling */
+function tick() {
+  const n = new Date(), m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000), h = Math.floor(m / 60);
+  $('next').textContent = `Next unveiling in ${h ? `${h} h ` : ''}${m % 60} min`;
+  if (!document.hidden) newDay();
+}
+setInterval(tick, 20000);
+
+/* Home screen: offline support, and an install button where the browser has one */
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
+const installed = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+let ask = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('keepText').textContent = 'Keep Once Here a tap away.'; $('keepBtn').hidden = $('keep').hidden = false; });
+$('keepBtn').onclick = async () => { ask.prompt(); const {outcome} = await ask.userChoice; if (outcome === 'accepted') $('keep').hidden = true; };
+if (!installed && /iPhone|iPad/.test(navigator.userAgent)) { $('keepText').textContent = 'To keep Once Here on your home screen, tap the browser\'s share button, then Add to Home Screen.'; $('keep').hidden = false; }
 
 /* A new day while the tab stays open; or you have moved since last time */
 let openedOn = dayOf().key;
-document.addEventListener('visibilitychange', () => { const k = dayOf().key; if (!document.hidden && k !== openedOn) { openedOn = k; const me = store.get().me; me ? run(me) : showIntro(); } });
+function newDay() { const k = dayOf().key; if (k === openedOn) return; openedOn = k; const me = store.get().me; me ? run(me) : showIntro(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+tick();
 let rz; let lastW = innerWidth;
-addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => current && drawMap(current.me, current.s, true), 300); });
+addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => current ? drawMap(current.me, current.s, true) : spinning && turnGlobe(), 300); });
 
 (async () => {
   const me = store.get().me;

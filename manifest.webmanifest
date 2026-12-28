@@ -1,0 +1,17 @@
+{
+  "name": "Once Here",
+  "short_name": "Once Here",
+  "description": "One true story a day: what happened on today's date, closest to where you are.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#143F9E",
+  "theme_color": "#143F9E",
+  "categories": ["education", "travel"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

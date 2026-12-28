@@ -2,7 +2,8 @@
 
 One true story a day: what happened on today's date, closest to where you are.
 
-A single `index.html`. No build step, backend or API keys.
+The app is a single `index.html`. No build step, backend or API keys.
+`manifest.webmanifest`, `sw.js` and `icons/` make it installable and let it open offline.
 
 - Stories: Wikipedia's "On this day" feed, plus Wikidata within 100 km
 - City search: Open-Meteo
