@@ -13,3 +13,5 @@ Add `?date=11-09` to the address to preview any day of the year.
 Your location is stored only in your browser, and is rounded to about 1 km before searching Wikidata.
 
 Story text comes from Wikipedia under CC BY-SA 4.0. Map data © OpenStreetMap contributors.
+
+Created by Pranay Ninawe.

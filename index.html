@@ -7,6 +7,7 @@
 <meta name="description" content="One true story a day: what happened on today's date, closest to where you are.">
 <meta name="theme-color" content="#EBF1F9" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0D1830" media="(prefers-color-scheme:dark)">
+<meta name="author" content="Pranay Ninawe">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-title" content="Once Here">
 <meta property="og:title" content="Once Here">
@@ -123,6 +124,9 @@ button{cursor:pointer}
 .said .btn.line{background:rgba(74,4,18,.5);color:#fff}
 .btn:active{transform:translateY(1px)}
 .fine{margin:16px auto 0;max-width:38ch;font-size:15px;line-height:1.4}
+
+.by{margin:14px 0 0;font:700 20px/1.2 var(--sign)}
+.end .by{margin:14px 0 0;color:var(--ink)}
 
 /* The story */
 .story{position:relative;margin-top:26px;padding:0 0 calc(34px + env(safe-area-inset-bottom));background:var(--porcelain);border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -8px 26px -8px rgba(8,35,95,.3)}
@@ -244,6 +248,7 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
         <p class="sub" id="sub" hidden></p>
         <div class="acts" id="acts" hidden></div>
         <p class="fine" id="fine" hidden></p>
+        <p class="by">Created by Pranay Ninawe</p>
       </div>
     </section>
   </div>
@@ -265,6 +270,7 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
         <p class="next" id="next"></p>
         <div class="keep" id="keep" hidden><p id="keepText"></p><button class="btn" id="keepBtn" hidden>Add to home screen</button></div>
         <p id="source"></p>
+        <p class="by">Created by Pranay Ninawe</p>
       </div>
     </div>
   </section>
