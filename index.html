@@ -207,37 +207,169 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
   .said .btn:hover{background:#FBE9EC}.said .btn.line:hover{background:rgba(74,4,18,.8)}.tools .btn.main:hover{background:var(--enamel-deep)}
   .place:hover,.look:hover,.round:hover{filter:brightness(1.06) saturate(1.2)}
 }
+
+/* ───────────── In 3D ─────────────
+   The plaque is a real slab with a front, an edge and a back. JS only sets --rx, --ry (its turn) and --ex, --ey (which way letters stand out). */
+.plaque{padding:0;background:none;box-shadow:none;transform-style:preserve-3d;transform:perspective(1050px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg));touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform}
+.plaque:active{cursor:grabbing}
+.slab{position:absolute;inset:0;border-radius:20px;background:#0A2769;transform:translateZ(calc(var(--i)*-2px))}
+.slab:nth-child(even){background:#081F57}
+.front{position:relative;height:100%;padding:10px;border-radius:20px;transform-style:preserve-3d;
+  background:radial-gradient(130% 90% at 24% 0,#2B60CB 0,var(--enamel) 46%,#0E3183 100%);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -4px 5px rgba(3,14,44,.6),inset 3px 0 3px rgba(255,255,255,.14),inset -3px 0 3px rgba(3,14,44,.3)}
+.gloss{mix-blend-mode:normal;transform:translateZ(1px)}
+.face{height:100%;transform-style:preserve-3d}
+.screw{transform:translateZ(7px);box-shadow:0 0 0 2px rgba(5,22,66,.55),calc(var(--ex,0)*3px) calc(var(--ey,1)*3px) 2px 1px rgba(5,22,66,.5)}
+.plaque .date{transform:translateZ(10px)}
+.plaque .head{transform:translateZ(12px)}
+.plaque .year{transform:translateZ(26px);text-shadow:
+  calc(var(--ex,0)*1px) calc(var(--ey,1)*1px) 0 #C3D3EE,calc(var(--ex,0)*2px) calc(var(--ey,1)*2px) 0 #A9BFE4,calc(var(--ex,0)*3px) calc(var(--ey,1)*3px) 0 #93ADDB,calc(var(--ex,0)*4px) calc(var(--ey,1)*4px) 0 #7F9CD1,calc(var(--ex,0)*5px) calc(var(--ey,1)*5px) 0 #6C8CC6,
+  calc(var(--ex,0)*9px) calc(var(--ey,1)*9px) 10px rgba(4,16,52,.6)}
+.brass{display:inline-block;margin:16px 0 0;padding:7px 18px 6px;border-radius:5px;font:750 20px/1.15 var(--sign);color:#3B2705;transform:translateZ(16px);
+  background:linear-gradient(100deg,#B5832B,#FFE7A6 38%,#D9AC4F 62%,#A87723);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),calc(var(--ex,0)*4px) calc(var(--ey,1)*4px) 5px rgba(3,14,44,.6)}
+.back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px;border-radius:20px;overflow:hidden;text-align:center;transform:translateZ(-21px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  color:#26324A;background:repeating-linear-gradient(92deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),linear-gradient(120deg,#8E9BB2,#DCE4F0 42%,#A9B5C9 70%,#C9D3E2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 26px rgba(20,32,59,.35);font:650 23px/1.15 var(--sign);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.back b{font:850 74px/.95 var(--sign)}
+.back p{margin:0}
+.under{grid-area:1/1;align-self:end;height:46px;margin:0 7% -30px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,22,66,.5),transparent);transform:scaleX(calc(1 - var(--turned,0)*.55));pointer-events:none}
+/* Signpost swings on its hinge and points into the distance */
+.post{transform:perspective(620px) rotateY(82deg);transition:transform 1.3s cubic-bezier(.3,1.6,.5,1) .25s}
+.post.west{transform:perspective(620px) rotateY(-82deg)}
+.post.in{transform:perspective(620px) rotateY(13deg)}
+.post.in.west{transform:perspective(620px) rotateY(-13deg)}
+/* Buttons are keys that travel when pressed */
+.btn,.round,.look,.place,.dock button{transition:transform .09s,box-shadow .09s}
+.btn{box-shadow:0 5px 0 var(--edge,#B9C6DC),0 9px 14px -4px rgba(8,35,95,.35)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge,#B9C6DC)}
+.said .btn{--edge:#C79AA4}.said .btn.line{--edge:#2E0310}
+.btn.main,.gps{--edge:#061A49}
+.tools .btn,.keep .btn,.two .btn,.tn .btn,.sent .btn{--edge:var(--key);background:var(--porcelain)}
+.tools .btn.main,.two .btn.main{--edge:#061A49}
+.round,.look,.place{box-shadow:0 4px 0 var(--key),0 9px 16px -4px rgba(8,35,95,.4)}
+.round:active,.look:active,.place:active{transform:translateY(3px);box-shadow:0 1px 0 var(--key)}
+.round[aria-pressed=true]{background:var(--signal);color:#fff}
+:root{--key:#A9BBD8}
+@media (prefers-color-scheme:dark){:root{--key:#0A1530}.dock{--tray:#1A2A54}}
+.stage .row{z-index:6}
+.acts.grid{grid-template-columns:1fr 1fr}.acts.grid .line{grid-column:1/-1}
+.acts.grid .btn:not(.line){font-size:34px;font-weight:850}
+
+.said:has(.grid){padding-top:32px}
+.said:has(.grid) .head{font-size:29px;line-height:1.12}.said:has(.grid) .head[data-len="l"]{font-size:24px;line-height:1.16}
+.said:has(.grid) .sub{margin-top:9px}.said:has(.grid) .acts{gap:12px;margin-top:15px}.said:has(.grid) .btn{min-height:50px}.said:has(.grid) .by{display:none}
+
+/* Dock */
+.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none;perspective:700px}
+.dock>div{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(430px,100%);padding:7px 7px 10px;border-radius:19px;pointer-events:auto;transform:rotateX(16deg);transform-origin:50% 100%;
+  background:linear-gradient(#2C63D0,#143F9E 60%,#0E3183);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),0 7px 0 #061A49,0 18px 26px -6px rgba(5,22,66,.65)}
+.dock button{display:grid;justify-items:center;gap:1px;min-width:0;min-height:54px;padding:6px 2px 4px;border:0;border-radius:12px;background:linear-gradient(#fff,#DDE6F4);color:#143F9E;font:700 17px/1.15 var(--sign);box-shadow:inset 0 1px 0 #fff,0 4px 0 #8FA3C9,0 6px 8px rgba(3,14,44,.5)}
+.dock button:active,.dock button[aria-current=true]{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(8,35,95,.3),0 1px 0 #8FA3C9}
+.dock button[aria-current=true]{background:#FFE7A6;color:#4A3206}
+.dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.intro .dock{display:none}
+.col{padding-bottom:0}.veil:not([hidden]){margin-bottom:104px}.veil.open{margin-bottom:0}
+.story{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+
+/* Notes under the plaque, then and now */
+.sent{margin:20px 12px 0;padding:14px 16px 18px;border-radius:14px;background:var(--porcelain);box-shadow:0 5px 0 var(--key),0 14px 20px -8px rgba(8,35,95,.4)}
+.sent p{margin:0 0 10px;font-size:17px;line-height:1.4}
+.sent .btn{width:100%;min-height:48px;border-color:var(--accent);color:var(--accent);font-size:22px}
+.tn{margin:4px 0 30px}
+.tn h3{margin:0 0 4px;font:800 31px/1.05 var(--sign)}
+.tn .btn{min-height:48px;border-color:var(--accent);color:var(--accent);font-size:22px}
+.tn .pair{position:relative;aspect-ratio:4/5;max-height:70svh;width:100%;margin:12px 0 18px;border-radius:14px;overflow:hidden;background:var(--ground);box-shadow:0 6px 0 var(--key),0 18px 24px -10px rgba(8,35,95,.5);--x:50%}
+.tn .pair img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;opacity:1;object-fit:cover;object-position:50% 50%}
+.tn .pair img+img{clip-path:inset(0 0 0 var(--x))}
+.tn .pair::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--x) - 2px);width:4px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
+.tn .pair span{position:absolute;z-index:1;bottom:10px;padding:3px 10px;border-radius:12px;background:rgba(8,24,62,.76);color:#fff;font-size:13px;pointer-events:none}
+.tn .pair span:nth-of-type(1){left:10px}.tn .pair span:nth-of-type(2){right:10px}
+.tn .pair input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tn .pair:has(input:focus-visible){outline:3px solid var(--signal);outline-offset:3px}
+.two.slim{margin:0}
+.plain{padding:12px 0;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+
+/* Collection: the plaques stand on a shelf in front of the globe */
+.coll .col{display:none}
+.shelf{position:fixed;z-index:4;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));pointer-events:none}
+.shelf header{padding:0 20px;text-align:center}
+.shelf h2{margin:0;font:850 38px/1 var(--sign);color:var(--ink)}
+.shelf header p{margin:3px auto 0;max-width:34ch;font-size:16px;line-height:1.35;color:var(--soft)}
+.shelf::before{content:"";position:absolute;z-index:-1;inset:-60px 0 -120px;background:linear-gradient(rgba(var(--haze),0),rgba(var(--haze),.94) 90px)}
+.rail{display:flex;gap:0;margin:0;padding:22px calc(50vw - 88px) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;pointer-events:auto;perspective:800px}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:none;width:176px;scroll-snap-align:center;transform-style:preserve-3d}
+.mini{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:212px;padding:16px 14px;border:0;border-radius:15px;color:#fff;text-align:center;transform:var(--t);
+  background:radial-gradient(130% 90% at 24% 0,#2B60CB 0,var(--enamel) 46%,#0E3183 100%);box-shadow:inset 0 0 0 5px var(--enamel),inset 0 0 0 7px #fff,inset 0 2px 9px rgba(255,255,255,.5),0 7px 0 #061A49,0 26px 22px -10px rgba(5,22,66,.6)}
+.mini small{font:650 18px/1 var(--sign)}
+.mini b{font:850 66px/.92 var(--sign);text-shadow:0 1px 0 #A9BFE4,0 2px 0 #93ADDB,0 3px 0 #7F9CD1,0 6px 8px rgba(4,16,52,.6)}
+.mini span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:650 18px/1.1 var(--sign)}
+.mini em{position:absolute;right:-5px;top:-7px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#3B2705;background:radial-gradient(circle at 35% 28%,#FFF0C4,#D9AC4F 55%,#8A6222);box-shadow:0 3px 5px rgba(5,22,66,.6)}
+.mini em svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tack{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.tack b{background:var(--enamel);color:#fff;font-size:18px;padding:4px 9px 3px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 3px 0 #061A49,0 7px 9px rgba(8,35,95,.4)}
+.tack i{width:3px;height:20px;background:linear-gradient(90deg,#fff,#8593ab)}
+.tack.on b{background:var(--signal)}.tack:focus-visible b{outline:3px solid var(--signal);outline-offset:2px}
+
+/* Dates and settings */
+.days{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:14px 0}
+.dlg select{width:100%;height:52px;padding:0 12px;border:2px solid var(--accent);border-radius:8px;background:var(--ground);color:var(--ink);font:inherit}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 8px}
+.langs button{min-height:50px;border:2px solid var(--accent);border-radius:9px;background:var(--porcelain);color:var(--accent);font-weight:650;box-shadow:0 4px 0 var(--key)}
+.langs button[aria-pressed=true]{background:var(--enamel);border-color:var(--enamel);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 var(--key)}
+.dlg .check{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:16px;font-size:17px}
+.dlg .check input{width:26px;height:26px;padding:0;accent-color:#143F9E}
+/* Devanagari has marks above and below the line, and no condensed face */
+:lang(hi){--sign:"Sofia Sans Extra Condensed","Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif}
+html:lang(hi) :is(.head:lang(hi),.story h2,.btn,.shelf h2,.dlg h2,.tn h3,.way strong,.way span,.date,.next,.dock button,.back,.mini small,.mini span,#aboutapp h2,#aboutapp h3){line-height:1.4}
+.head:lang(hi){font-size:26px!important}.head[data-len="l"]:lang(hi){font-size:21px!important}.head[data-len="xl"]:lang(hi){font-size:18px!important}
+html:lang(hi) .story h2{font-size:31px}html:lang(hi) .btn{font-size:19px}html:lang(hi) .dock button{font-size:13px}html:lang(hi) .way strong{font-size:27px}html:lang(hi) .date{font-size:20px}
+html:lang(hi) :is(.btn,.shelf h2,.dlg h2,.tn h3,.way strong,.date,.next,.dock button,.brass,.back,#aboutapp h3){word-spacing:.16em}
+.year,.mini b,.back b,.acts.grid .btn:not(.line),.bar h1{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif!important}
+@media (min-width:900px){
+  .dock{right:auto;left:40px;width:500px;padding-bottom:18px}
+  .rail{padding-left:calc(50vw - 88px)}
+  .coll .dock{left:0;width:100%}
+  .coll .map{right:0}
+  .under{margin:0 9% -34px}
+  .toast{bottom:30px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <h1><svg width="34" height="25" viewBox="0 0 34 25" aria-hidden="true"><rect width="34" height="25" rx="5.500" fill="#143F9E"/><rect x="2.700" y="2.700" width="28.600" height="19.600" rx="3" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M17 6.200l4.600 12-4.600-2.500-4.600 2.500z" fill="#fff"/></svg>Once Here</h1><button type="button" class="abtn" popovertarget="aboutapp" aria-label="About Once Here" title="About Once Here"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button>
+  <h1><svg width="34" height="25" viewBox="0 0 34 25" aria-hidden="true"><rect width="34" height="25" rx="5.500" fill="#143F9E"/><rect x="2.700" y="2.700" width="28.600" height="19.600" rx="3" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M17 6.200l4.600 12-4.600-2.500-4.600 2.500z" fill="#fff"/></svg>Once Here</h1><button type="button" class="abtn" popovertarget="aboutapp" data-l="about" aria-label="About Once Here" title="About Once Here"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button>
   <button class="place" id="placeBtn" hidden aria-label="Change place">
     <svg width="13" height="17" viewBox="0 0 13 17" aria-hidden="true"><path fill="currentColor" d="M6.5 0A6.4 6.4 0 0 0 0 6.4C0 11 6.5 17 6.5 17S13 11 13 6.4A6.4 6.4 0 0 0 6.500 0Zm0 8.900a2.400 2.400 0 1 1 0-4.800 2.400 2.400 0 0 1 0 4.800Z"/></svg>
     <span id="placeName"></span>
   </button>
 </header>
 
-<div class="map" role="region" aria-label="Map">
+<div class="map" role="region" data-l="map" aria-label="Map">
   <div id="map"></div>
-  <p class="mapnote" id="mapNote" hidden>The map couldn't load. The story below still works.</p>
+  <p class="mapnote" id="mapNote" data-t="mapFail" hidden>The map couldn't load. The story below still works.</p>
 </div>
 
 <main class="col">
   <div class="stage" id="stage">
     <div class="row" id="row" hidden>
-      <button class="round" id="share2" aria-label="Share this story"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.500V2.500M6 6l4-3.800L14 6M4 9.500v8h12v-8"/></svg></button>
+      <button class="round" id="share2" data-l="shareStory" aria-label="Share this story"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.500V2.500M6 6l4-3.800L14 6M4 9.500v8h12v-8"/></svg></button>
+      <button class="round" id="listen2" data-l="listen" aria-label="Listen" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.500v5h3l4 3.500V4L6 7.500zM13 7.500a3.500 3.500 0 0 1 0 5M15.300 5a7 7 0 0 1 0 10"/></svg></button>
+      <button class="round" id="turn" data-l="turn" aria-label="Turn the plaque over"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8.500c-1-2-3.800-3.300-7-3.300-4 0-7 2-7 4.500s3 4.500 7 4.500h2M9.500 11.500l3 2.700-3 2.800"/></svg></button>
       <button class="look" id="look" hidden></button>
     </div>
+    <div class="under"></div>
     <article class="plaque wait" id="plaque">
-      <div class="face">
+      <div class="front" id="front"><div class="face">
         <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
         <p class="date" id="date"></p>
         <p class="year" id="year"></p>
         <h2 class="head" id="head"></h2>
-      </div>
-      <div class="gloss"></div>
+        <p class="brass" id="brass" hidden></p>
+      </div><div class="gloss"></div></div>
+      <div class="back" id="back" aria-hidden="true"></div>
     </article>
     <section class="veil" id="veil">
       <canvas id="cloth" aria-hidden="true"></canvas>
@@ -248,7 +380,7 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
         <p class="sub" id="sub" hidden></p>
         <div class="acts" id="acts" hidden></div>
         <p class="fine" id="fine" hidden></p>
-        <p class="by">Created by Pranay Ninawe</p>
+        <p class="by" data-t="by">Created by Pranay Ninawe</p>
       </div>
     </section>
   </div>
@@ -256,45 +388,83 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.500" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4" stroke="currentColor" stroke-width="1.500"/><g id="needle"><path d="M20 6 28 30l-8-4.500L12 30z" fill="#B3142D"/></g></svg>
     <div><strong id="dist"></strong><span id="dir"></span></div>
   </div></div>
+  <div class="sent" id="sent" hidden><p id="sentT"></p><button class="btn" id="sentBtn" data-t="mine"></button></div>
   <section class="story" id="story" hidden>
-    <figure id="fig" hidden><button class="zoom" id="zoom" aria-label="See the whole photo"><img id="img" alt=""></button><figcaption><a id="credit" target="_blank" rel="noopener">Image source and licence</a></figcaption></figure>
+    <figure id="fig" hidden><button class="zoom" id="zoom" data-l="seePhoto" aria-label="See the whole photo"><img id="img" alt=""></button><figcaption><a id="credit" target="_blank" rel="noopener" data-t="credit">Image source and licence</a></figcaption></figure>
     <div class="inner">
-      <div class="span"><div><b id="spanY"></b><strong id="spanN"></strong><span>Today</span></div><svg id="ruler" aria-hidden="true"></svg></div>
+      <div class="span"><div><b id="spanY"></b><strong id="spanN"></strong><span data-t="today">Today</span></div><svg id="ruler" aria-hidden="true"></svg></div>
       <h2 id="title"></h2>
       <div id="body"></div>
       <div class="tools">
-        <a class="btn main" id="walk" target="_blank" rel="noopener">Take me there</a>
-        <button class="btn" id="share">Share this story</button>
+        <a class="btn main" id="walk" target="_blank" rel="noopener" data-t="walk">Take me there</a>
+        <button class="btn" id="here" data-t="here">I'm here</button>
+        <button class="btn" id="listen" data-t="listen" aria-pressed="false">Listen</button>
+        <button class="btn" id="share" data-t="shareStory">Share this story</button>
       </div>
+      <section class="tn" id="tn" aria-labelledby="tnH" hidden>
+        <h3 id="tnH" data-t="tnH">Then and now</h3>
+        <p id="tnS" data-t="tnS"></p>
+        <div class="pair" id="pair" hidden><img id="thenImg" alt=""><img id="nowImg" alt=""><span data-t="tnWiki">Wikipedia</span><span id="nowTag"></span><input type="range" id="slide" min="0" max="100" value="50" data-l="tnSlide" aria-label="Compare the photos"></div>
+        <button class="btn" id="tnAdd"></button> <button class="plain" id="tnDel" data-t="tnDel" hidden>Delete photo</button>
+        <input type="file" id="tnFile" accept="image/*" hidden>
+      </section>
       <div class="end">
         <p class="next" id="next"></p>
-        <div class="keep" id="keep" hidden><p id="keepText"></p><button class="btn" id="keepBtn" hidden>Add to home screen</button></div>
+        <div class="keep" id="keep" hidden><p id="keepText"></p><button class="btn" id="keepBtn" data-t="install" hidden>Add to home screen</button></div>
         <p id="source"></p>
-        <p class="by">Created by Pranay Ninawe</p>
+        <button class="plain" id="drop" data-t="remove" hidden>Remove from my collection</button>
+        <p class="by" data-t="by">Created by Pranay Ninawe</p>
       </div>
     </div>
   </section>
 </main>
 
+<section class="shelf" id="shelf" aria-labelledby="shelfT" hidden>
+  <header><h2 id="shelfT" data-t="coll">Collection</h2><p id="shelfS"></p></header>
+  <ul class="rail" id="rail"></ul>
+</section>
+<nav class="dock"><div>
+  <button id="dToday"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M8 10.500h8M10 14h4"/></svg><span data-t="today">Today</span></button>
+  <button id="dDay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg><span data-t="anyday">Any day</span></button>
+  <button id="dColl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17c-5-5-5-12 0-17"/></svg><span data-t="coll">Collection</span></button>
+  <button id="dSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg><span data-t="settings">Settings</span></button>
+</div></nav>
+
 <dialog id="dlg" aria-labelledby="dlgT">
   <div class="dlg">
-    <header><h2 id="dlgT">Choose a city</h2><button class="x" id="dlgX" aria-label="Close">×</button></header>
+    <header><h2 id="dlgT" data-t="city">Choose a city</h2><button class="x" id="dlgX" data-l="close" aria-label="Close">×</button></header>
     <p class="msg" id="dlgMsg" hidden></p>
-    <label for="q">City or town</label>
+    <label for="q" data-t="cityLabel">City or town</label>
     <input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
     <p class="msg" id="qMsg" role="status"></p>
     <ul class="hits" id="hits"></ul>
-    <button class="btn gps" id="dlgGps">Use my location</button>
+    <button class="btn gps" id="dlgGps" data-t="gps">Use my location</button>
   </div>
 </dialog>
 <dialog id="shareDlg" aria-labelledby="shareT">
   <div class="dlg">
-    <header><h2 id="shareT">Share this plaque</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <header><h2 id="shareT" data-t="sharePlaque">Share this plaque</h2><button class="x" data-close data-l="close" aria-label="Close">×</button></header>
     <img class="card" id="card" alt="">
-    <div class="two"><button class="btn main wide" id="shareGo">Share</button><button class="btn" id="shareSave">Save image</button><button class="btn" id="shareCopy">Copy text</button></div>
+    <div class="two"><button class="btn main wide" id="shareGo" data-t="share">Share</button><button class="btn" id="shareSave" data-t="save">Save image</button><button class="btn" id="shareCopy" data-t="copy">Copy link</button></div>
   </div>
 </dialog>
-<dialog id="photoDlg" aria-label="Photo"><img id="photo" alt=""><button class="x" data-close aria-label="Close">×</button></dialog>
+<dialog id="dayDlg" aria-labelledby="dayT">
+  <div class="dlg">
+    <header><h2 id="dayT" data-t="dayH">Any day of the year</h2><button class="x" data-close data-l="close" aria-label="Close">×</button></header>
+    <p class="msg" data-t="dayS"></p>
+    <div class="days"><div><label for="dayD" data-t="day">Day</label><select id="dayD"></select></div><div><label for="dayM" data-t="month">Month</label><select id="dayM"></select></div></div>
+    <div class="two"><button class="btn main" id="dayGo" data-t="unveil">Unveil it</button><button class="btn" id="dayRnd" data-t="random">Surprise me</button></div>
+  </div>
+</dialog>
+<dialog id="setDlg" aria-labelledby="setT">
+  <div class="dlg">
+    <header><h2 id="setT" data-t="settings">Settings</h2><button class="x" data-close data-l="close" aria-label="Close">×</button></header>
+    <p class="msg" id="langT" data-t="lang">Language</p>
+    <div class="langs" role="group" aria-labelledby="langT"><button lang="en">English</button><button lang="de">Deutsch</button><button lang="hi">हिन्दी</button></div>
+    <label class="check"><input type="checkbox" id="guessOn"><span data-t="guessSet"></span></label>
+  </div>
+</dialog>
+<dialog id="photoDlg" aria-label="Photo"><img id="photo" alt=""><button class="x" data-close data-l="close" aria-label="Close">×</button></dialog>
 <div class="hear" id="hear" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -303,8 +473,8 @@ dialog::backdrop{background:rgba(6,16,42,.66)}
 /* ───────────── Settings ───────────── */
 const RADIUS_KM = 100;
 const FEEDS = [ // same data, two hosts
-  (m, d) => `https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/${m}/${d}`,
-  (m, d) => `https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/all/${m}/${d}`
+  (l, m, d) => `https://${l}.wikipedia.org/api/rest_v1/feed/onthisday/all/${m}/${d}`,
+  (l, m, d) => `https://api.wikimedia.org/feed/v1/wikipedia/${l}/onthisday/all/${m}/${d}`
 ];
 const SPARQL = [ // query.wikidata.org is being retired by mid-2027, so its successor goes first
   'https://query-next.wikidata.org/sparql',
@@ -326,6 +496,113 @@ const store = {
   get() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } },
   set(patch) { try { localStorage.setItem(STORE, JSON.stringify({...store.get(), ...patch})); } catch {} }
 };
+/* ───────────── Languages ───────────── */
+const TEXT = {
+en: {
+  loc: 'en', today: 'Today', anyday: 'Any day', coll: 'Collection', settings: 'Settings', close: 'Close',
+  about: 'About Once Here', changePlace: 'Change place', place: v => `${v}. Change place`, map: 'Map', mapFail: "The map couldn't load. The story below still works.",
+  by: 'Created by Pranay Ninawe', shareStory: 'Share this story', listen: 'Listen', stop: 'Stop', turn: 'Turn the plaque over',
+  credit: 'Image source and licence', walk: 'Take me there', here: "I'm here", install: 'Add to home screen', seePhoto: 'See the whole photo',
+  city: 'Choose a city', cityLabel: 'City or town', gps: 'Use my location', sharePlaque: 'Share this plaque', share: 'Share', save: 'Save image', copy: 'Copy link',
+  seePlace: 'See the place', seeWay: 'See the way there', you: 'You', nearYou: 'Near you',
+  dirs: ['north','north-east','east','south-east','south','south-west','west','north-west'],
+  yard: 'yards', mile: 'mile', milesW: 'miles', bc: 'BC',
+  introH: 'Something happened near you on this day.', introS: 'Share your location to unveil the closest story from history. There is a new one every day.', cityInstead: 'Choose a city instead',
+  introF: 'Your location is saved only on this device. It is rounded to about 1 km before we search with it.',
+  lookName: v => `Looking around ${v}`, lookYou: 'Looking around you', lookS: v => `Going back through the years, ${v} in every direction.`, r100: '100 km', r60: '60 miles',
+  slow: 'Still looking. The archives are slow to answer right now.', none: 'No recorded story for this date.', noneS: 'Try another place, or come back tomorrow.',
+  fail: "Couldn't reach the archives.", offline: "You are offline. Connect to unveil today's story.", check: 'Check your connection, then try again.', again: 'Try again', last: 'Open your last story',
+  rightHere: 'Right here', midOf: v => `in the middle of ${v}`, whereYou: 'where you are now', dir: (c, n) => `${c} of ${n ? 'central ' + n : 'you'}`, foot: v => `, ${v} min on foot`,
+  years: n => `${n} ${n === '1' ? 'year' : 'years'}`, noText: 'No longer account has been written yet.', nothingCloser: 'Nothing closer is on record for this date.', maybeCloser: "Local records couldn't be reached, so something closer may exist. Open the app again later to check.",
+  wiki: 'Read the full article on Wikipedia', wikidata: 'See the record on Wikidata', licence: '. Text is an extract, shared under CC BY-SA 4.0.',
+  opened: v => `${v} opened.`, began: v => `The story of ${v} began here.`,
+  finding: 'Finding you', blocked: 'Location is blocked for this site. Choose a city instead.', notFound: "Your location couldn't be found. Choose a city instead.", recent: 'Recent places',
+  noCity: v => `No place called “${v}” found. Check the spelling or try a larger town nearby.`, cityFail: "City search didn't respond. Check your connection and try again.",
+  shareText: (d, y, dist, n, h) => `${d} ${y}${dist ? `, ${dist} from ${n || 'me'}` : ''}: ${h}`, cardDist: (d, n) => `${d} from ${n ? 'central ' + n : 'me'}`,
+  cardFail: "The picture couldn't be made. You can still share the text.", shareFail: "Sharing didn't work. Try Save image instead.", copied: 'Link copied', noCopy: "Copying isn't allowed in this browser",
+  next: (h, m) => `Next unveiling in ${h ? `${h} h ` : ''}${m} min`, keep: 'Keep Once Here a tap away.', keepIos: "To keep Once Here on your home screen, tap the browser's share button, then Add to Home Screen.",
+  guessS: 'What year was it? You get one guess.', skip: 'Just unveil it', guessOk: v => `You guessed ${v}. Exactly right!`, guessNo: (v, n) => `You guessed ${v}. ${n} ${n === '1' ? 'year' : 'years'} off.`,
+  sentH: 'Opening the story you were sent', sentS: 'One moment.', sent: 'Someone sent you this story.', other: v => `This is the story for ${v}.`, mine: "See today's story near me", lost: "This story couldn't be found.", lostS: 'It may have been changed at the source.',
+  dayH: 'Any day of the year', dayS: 'Try your birthday, or a day that matters to you.', day: 'Day', month: 'Month', unveil: 'Unveil it', random: 'Surprise me',
+  no: n => `No. ${n}`, inColl: 'in your collection', unveiled: (d, p) => `Unveiled ${d}${p ? ` from ${p}` : ''}`, stood: v => `I stood here, ${v}`, remove: 'Remove from my collection', removeQ: 'Remove this plaque, its stamp and your photo from the collection?', removed: 'Removed',
+  collS: (n, s, g) => [`${n} ${n === 1 ? 'plaque' : 'plaques'}`, s && `${s} visited`, g && `${g} guessed right`].filter(Boolean).join(', '), empty: 'Every plaque you unveil will stand here and appear on the globe.', full: 'Your browser has no room left to save this plaque.',
+  far: v => `You are ${v} away. Come within 100 m to get the stamp.`, stamped: 'Stamped! You stood here.', gpsFail: "Your exact position couldn't be found. Allow location and try again outside.",
+  tnH: 'Then and now', tnS: 'Take a photo from the same spot and compare. It stays on this device.', tnAdd: 'Add your photo', tnNew: 'Replace', tnDel: 'Delete photo', tnWiki: 'Wikipedia', tnYou: v => `You, ${v}`, tnSlide: 'Compare the photos', tnFail: "That photo couldn't be saved.",
+  lang: 'Language', guessSet: 'Guess the year before each unveiling', storyLang: '', noVoice: 'This device has no voice for this language.', wrongLang: ''
+},
+de: {
+  loc: 'de', today: 'Heute', anyday: 'Datum', coll: 'Sammlung', settings: 'Optionen', close: 'Schließen',
+  about: 'Über Once Here', changePlace: 'Ort ändern', place: v => `${v}. Ort ändern`, map: 'Karte', mapFail: 'Die Karte konnte nicht geladen werden. Die Geschichte unten funktioniert trotzdem.',
+  by: 'Erstellt von Pranay Ninawe', shareStory: 'Geschichte teilen', listen: 'Anhören', stop: 'Stopp', turn: 'Schild umdrehen',
+  credit: 'Bildquelle und Lizenz', walk: 'Bring mich hin', here: 'Ich bin hier', install: 'Zum Startbildschirm', seePhoto: 'Ganzes Foto ansehen',
+  city: 'Stadt wählen', cityLabel: 'Stadt oder Ort', gps: 'Meinen Standort nutzen', sharePlaque: 'Schild teilen', share: 'Teilen', save: 'Bild sichern', copy: 'Link kopieren',
+  seePlace: 'Ort ansehen', seeWay: 'Weg ansehen', you: 'Du', nearYou: 'In deiner Nähe',
+  dirs: ['nördlich','nordöstlich','östlich','südöstlich','südlich','südwestlich','westlich','nordwestlich'],
+  yard: 'Yards', mile: 'Meile', milesW: 'Meilen', bc: 'v. Chr.',
+  introH: 'An diesem Tag ist in deiner Nähe etwas passiert.', introS: 'Teile deinen Standort und enthülle die nächstgelegene Geschichte. Jeden Tag gibt es eine neue.', cityInstead: 'Lieber eine Stadt wählen',
+  introF: 'Dein Standort wird nur auf diesem Gerät gespeichert. Für die Suche wird er auf etwa 1 km gerundet.',
+  lookName: v => `Suche rund um ${v}`, lookYou: 'Suche in deiner Umgebung', lookS: v => `Zurück durch die Jahre, ${v} in jede Richtung.`, r100: '100 km', r60: '60 Meilen',
+  slow: 'Die Suche läuft noch. Die Archive antworten gerade langsam.', none: 'Für diesen Tag ist keine Geschichte bekannt.', noneS: 'Versuch einen anderen Ort oder komm morgen wieder.',
+  fail: 'Die Archive sind nicht erreichbar.', offline: 'Du bist offline. Geh online, um die heutige Geschichte zu enthüllen.', check: 'Prüfe deine Verbindung und versuche es noch einmal.', again: 'Noch einmal', last: 'Letzte Geschichte öffnen',
+  rightHere: 'Genau hier', midOf: v => `mitten in ${v}`, whereYou: 'wo du gerade bist', dir: (c, n) => `${c} ${n ? 'vom Zentrum von ' + n : 'von dir'}`, foot: v => `, ${v} Min. zu Fuß`,
+  years: n => `${n} ${n === '1' ? 'Jahr' : 'Jahre'}`, noText: 'Ein längerer Text dazu fehlt noch.', nothingCloser: 'Für diesen Tag ist nichts Näheres bekannt.', maybeCloser: 'Die lokalen Einträge waren nicht erreichbar. Vielleicht gibt es etwas Näheres. Öffne die App später noch einmal.',
+  wiki: 'Ganzen Artikel auf Wikipedia lesen', wikidata: 'Eintrag auf Wikidata ansehen', licence: '. Der Text ist ein Auszug unter CC BY-SA 4.0.',
+  opened: v => `Eröffnet: ${v}`, began: v => `Hier begann die Geschichte: ${v}`,
+  finding: 'Standort wird gesucht', blocked: 'Der Standort ist für diese Seite gesperrt. Wähle stattdessen eine Stadt.', notFound: 'Dein Standort wurde nicht gefunden. Wähle stattdessen eine Stadt.', recent: 'Letzte Orte',
+  noCity: v => `Kein Ort namens „${v}“ gefunden. Prüfe die Schreibweise oder versuche eine größere Stadt.`, cityFail: 'Die Ortssuche antwortet nicht. Prüfe deine Verbindung und versuche es noch einmal.',
+  shareText: (d, y, dist, n, h) => `${d} ${y}${dist ? `, ${dist} von ${n || 'mir'} entfernt` : ''}: ${h}`, cardDist: (d, n) => `${d} von ${n || 'mir'} entfernt`,
+  cardFail: 'Das Bild konnte nicht erstellt werden. Den Text kannst du trotzdem teilen.', shareFail: 'Teilen hat nicht geklappt. Versuche „Bild sichern“.', copied: 'Link kopiert', noCopy: 'Kopieren ist in diesem Browser nicht erlaubt',
+  next: (h, m) => `Nächste Enthüllung in ${h ? `${h} Std. ` : ''}${m} Min.`, keep: 'Once Here immer griffbereit.', keepIos: 'Für den Startbildschirm: Tippe im Browser auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+  guessS: 'In welchem Jahr war das? Du hast einen Versuch.', skip: 'Einfach enthüllen', guessOk: v => `Dein Tipp: ${v}. Genau richtig!`, guessNo: (v, n) => `Dein Tipp: ${v}. ${n} ${n === '1' ? 'Jahr' : 'Jahre'} daneben.`,
+  sentH: 'Die geteilte Geschichte wird geöffnet', sentS: 'Einen Moment.', sent: 'Jemand hat dir diese Geschichte geschickt.', other: v => `Das ist die Geschichte für den ${v}.`, mine: 'Heutige Geschichte in meiner Nähe', lost: 'Diese Geschichte wurde nicht gefunden.', lostS: 'Vielleicht wurde sie in der Quelle geändert.',
+  dayH: 'Jeder Tag des Jahres', dayS: 'Probier deinen Geburtstag oder einen Tag, der dir wichtig ist.', day: 'Tag', month: 'Monat', unveil: 'Enthüllen', random: 'Überrasch mich',
+  no: n => `Nr. ${n}`, inColl: 'in deiner Sammlung', unveiled: (d, p) => `Enthüllt am ${d}${p ? `, Ort: ${p}` : ''}`, stood: v => `Ich war hier, ${v}`, remove: 'Aus meiner Sammlung entfernen', removeQ: 'Schild, Stempel und dein Foto aus der Sammlung entfernen?', removed: 'Entfernt',
+  collS: (n, s, g) => [`${n} ${n === 1 ? 'Schild' : 'Schilder'}`, s && `${s} besucht`, g && `${g} richtig getippt`].filter(Boolean).join(', '), empty: 'Jedes enthüllte Schild steht bald hier und auf dem Globus.', full: 'Dein Browser hat keinen Platz mehr für dieses Schild.',
+  far: v => `Du bist ${v} entfernt. Den Stempel gibt es ab 100 m.`, stamped: 'Gestempelt! Du warst hier.', gpsFail: 'Deine genaue Position wurde nicht gefunden. Erlaube den Standort und versuche es draußen noch einmal.',
+  tnH: 'Damals und heute', tnS: 'Mach ein Foto von derselben Stelle und vergleiche. Es bleibt auf diesem Gerät.', tnAdd: 'Dein Foto hinzufügen', tnNew: 'Ersetzen', tnDel: 'Foto löschen', tnWiki: 'Wikipedia', tnYou: v => `Du, ${v}`, tnSlide: 'Fotos vergleichen', tnFail: 'Das Foto konnte nicht gespeichert werden.',
+  lang: 'Sprache', guessSet: 'Vor jeder Enthüllung das Jahr raten', noVoice: 'Dieses Gerät hat keine Stimme für diese Sprache.', wrongLang: 'Diese Geschichte gibt es nicht auf Deutsch.',
+  aboutHtml: `<p>Jeden Tag eine wahre Geschichte: etwas, das am heutigen Datum passiert ist, so nah wie möglich bei dir.</p>|<h3>Warum es die App gibt</h3><p>Wir gehen jeden Tag an Geschichte vorbei, ohne sie zu bemerken. Diese kleine Überraschung macht deine Umgebung spannender, ohne einen weiteren endlosen Feed.</p><h3>So geht’s</h3><ol><li><strong>Sag, wo du bist</strong><span>Tippe auf <b>Meinen Standort nutzen</b> oder wähle eine Stadt.</span></li><li><strong>Rate das Jahr</strong><span>Ein Versuch, dann öffnet sich der Vorhang.</span></li><li><strong>Dreh das Schild</strong><span>Zieh es zur Seite. Auf der Rückseite steht deine Geschichte dazu.</span></li><li><strong>Geh hin</strong><span><b>Bring mich hin</b> zeigt den Weg. Tippe dort auf <b>Ich bin hier</b> und hol dir den Stempel.</span></li><li><strong>Sammle</strong><span>Jedes Schild steht in deiner <b>Sammlung</b> und auf dem Globus.</span></li></ol><h3>Gut zu wissen</h3><p class="small">Die Geschichten stammen aus Wikipedia und Wikidata. Dein Standort, deine Sammlung und deine Fotos bleiben auf deinem Gerät. Löschst du die Browserdaten, ist auch die Sammlung weg.</p>`
+},
+hi: {
+  loc: 'hi-IN', today: 'आज', anyday: 'कोई भी दिन', coll: 'संग्रह', settings: 'सेटिंग', close: 'बंद करें',
+  about: 'Once Here के बारे में', changePlace: 'जगह बदलें', place: v => `${v}। जगह बदलें`, map: 'नक्शा', mapFail: 'नक्शा लोड नहीं हो सका। नीचे की कहानी फिर भी पढ़ी जा सकती है।',
+  by: 'निर्माता: Pranay Ninawe', shareStory: 'कहानी शेयर करें', listen: 'सुनें', stop: 'रोकें', turn: 'पट्टिका पलटें',
+  credit: 'चित्र का स्रोत और लाइसेंस', walk: 'मुझे वहाँ ले चलो', here: 'मैं यहाँ हूँ', install: 'होम स्क्रीन पर जोड़ें', seePhoto: 'पूरी फ़ोटो देखें',
+  city: 'शहर चुनें', cityLabel: 'शहर या कस्बा', gps: 'मेरी लोकेशन इस्तेमाल करें', sharePlaque: 'पट्टिका शेयर करें', share: 'शेयर करें', save: 'चित्र सहेजें', copy: 'लिंक कॉपी करें',
+  seePlace: 'जगह देखें', seeWay: 'रास्ता देखें', you: 'आप', nearYou: 'आपके पास',
+  dirs: ['उत्तर','उत्तर-पूर्व','पूर्व','दक्षिण-पूर्व','दक्षिण','दक्षिण-पश्चिम','पश्चिम','उत्तर-पश्चिम'],
+  yard: 'गज', mile: 'मील', milesW: 'मील', bc: 'ई.पू.',
+  introH: 'आज ही के दिन आपके पास कुछ हुआ था।', introS: 'अपनी लोकेशन दें और इतिहास की सबसे नज़दीकी कहानी से पर्दा उठाएँ। हर दिन एक नई कहानी।', cityInstead: 'इसके बजाय शहर चुनें',
+  introF: 'आपकी लोकेशन सिर्फ़ इसी डिवाइस पर रहती है। खोज से पहले इसे लगभग 1 किमी तक गोल किया जाता है।',
+  lookName: v => `${v} के आसपास खोज रहे हैं`, lookYou: 'आपके आसपास खोज रहे हैं', lookS: v => `बीते सालों में, हर दिशा में ${v} तक।`, r100: '100 किमी', r60: '60 मील',
+  slow: 'खोज जारी है। अभिलेखागार धीरे जवाब दे रहे हैं।', none: 'इस तारीख की कोई कहानी दर्ज नहीं है।', noneS: 'कोई और जगह चुनें, या कल फिर आएँ।',
+  fail: 'अभिलेखागार से संपर्क नहीं हो सका।', offline: 'आप ऑफ़लाइन हैं। आज की कहानी के लिए इंटरनेट से जुड़ें।', check: 'अपना इंटरनेट जाँचें और फिर कोशिश करें।', again: 'फिर कोशिश करें', last: 'पिछली कहानी खोलें',
+  rightHere: 'ठीक यहीं', midOf: v => `${v} के बीचोंबीच`, whereYou: 'जहाँ आप अभी हैं', dir: (c, n) => `${n ? n + ' के केंद्र से' : 'आपसे'} ${c} की ओर`, foot: v => `, पैदल ${v} मिनट`,
+  years: n => `${n} साल`, noText: 'इस पर अभी विस्तार से नहीं लिखा गया है।', nothingCloser: 'इस तारीख के लिए इससे नज़दीक कुछ दर्ज नहीं है।', maybeCloser: 'स्थानीय रिकॉर्ड नहीं मिल सके, इसलिए शायद कुछ और नज़दीक हो। बाद में ऐप फिर खोलें।',
+  wiki: 'विकिपीडिया पर पूरा लेख पढ़ें', wikidata: 'विकिडेटा पर रिकॉर्ड देखें', licence: '। यह अंश CC BY-SA 4.0 के तहत है।',
+  opened: v => `${v} का उद्घाटन हुआ।`, began: v => `${v} की कहानी यहीं से शुरू हुई।`,
+  finding: 'आपको खोज रहे हैं', blocked: 'इस साइट के लिए लोकेशन बंद है। इसके बजाय शहर चुनें।', notFound: 'आपकी लोकेशन नहीं मिली। इसके बजाय शहर चुनें।', recent: 'हाल की जगहें',
+  noCity: v => `“${v}” नाम की कोई जगह नहीं मिली। वर्तनी जाँचें या पास का बड़ा शहर आज़माएँ।`, cityFail: 'शहर की खोज से जवाब नहीं आया। इंटरनेट जाँचें और फिर कोशिश करें।',
+  shareText: (d, y, dist, n, h) => `${d} ${y}${dist ? `, ${n || 'मुझ'} से ${dist} दूर` : ''}: ${h}`, cardDist: (d, n) => `${n || 'मुझ'} से ${d} दूर`,
+  cardFail: 'चित्र नहीं बन सका। आप लिंक शेयर कर सकते हैं।', shareFail: 'शेयर नहीं हो सका। “चित्र सहेजें” आज़माएँ।', copied: 'लिंक कॉपी हो गया', noCopy: 'इस ब्राउज़र में कॉपी की अनुमति नहीं है',
+  next: (h, m) => `अगली कहानी ${h ? `${h} घंटे ` : ''}${m} मिनट में`, keep: 'Once Here को पास रखें।', keepIos: 'होम स्क्रीन पर रखने के लिए ब्राउज़र का शेयर बटन दबाएँ, फिर Add to Home Screen चुनें।',
+  guessS: 'यह किस साल की बात है? एक ही मौका है।', skip: 'सीधे पर्दा उठाएँ', guessOk: v => `आपका अंदाज़ा ${v} था। बिल्कुल सही!`, guessNo: (v, n) => `आपका अंदाज़ा ${v} था। ${n} साल का फ़र्क।`,
+  sentH: 'आपको भेजी गई कहानी खुल रही है', sentS: 'एक पल रुकिए।', sent: 'किसी ने आपको यह कहानी भेजी है।', other: v => `यह ${v} की कहानी है।`, mine: 'आज की, मेरे पास की कहानी', lost: 'यह कहानी नहीं मिली।', lostS: 'हो सकता है कि स्रोत पर इसे बदल दिया गया हो।',
+  dayH: 'साल का कोई भी दिन', dayS: 'अपना जन्मदिन या कोई खास दिन आज़माएँ।', day: 'दिन', month: 'महीना', unveil: 'पर्दा उठाएँ', random: 'कोई भी दिन दिखाएँ',
+  no: n => `क्र. ${n}`, inColl: 'आपके संग्रह में', unveiled: (d, p) => `${d} को देखी${p ? `, जगह: ${p}` : ''}`, stood: v => `यहाँ मेरे कदम पड़े, ${v}`, remove: 'मेरे संग्रह से हटाएँ', removeQ: 'यह पट्टिका, इसकी मुहर और आपकी फ़ोटो संग्रह से हटाएँ?', removed: 'हटा दिया',
+  collS: (n, s, g) => [`${n} पट्टिकाएँ`, s && `${s} जगह गए`, g && `${g} सही अंदाज़े`].filter(Boolean).join(', '), empty: 'आप जो भी पट्टिका खोलेंगे, वह यहाँ और ग्लोब पर दिखेगी।', full: 'यह पट्टिका सहेजने के लिए ब्राउज़र में जगह नहीं बची।',
+  far: v => `आप ${v} दूर हैं। मुहर के लिए 100 मीटर के भीतर आएँ।`, stamped: 'मुहर लग गई! आपने यह जगह देख ली।', gpsFail: 'आपकी सही जगह नहीं मिली। लोकेशन की अनुमति दें और बाहर फिर कोशिश करें।',
+  tnH: 'तब और अब', tnS: 'उसी जगह से फ़ोटो लें और तुलना करें। वह इसी डिवाइस पर रहेगी।', tnAdd: 'अपनी फ़ोटो जोड़ें', tnNew: 'बदलें', tnDel: 'फ़ोटो हटाएँ', tnWiki: 'विकिपीडिया', tnYou: v => `आप, ${v}`, tnSlide: 'फ़ोटो की तुलना करें', tnFail: 'यह फ़ोटो सहेजी नहीं जा सकी।',
+  lang: 'भाषा', guessSet: 'हर कहानी से पहले साल का अंदाज़ा लगाएँ', noVoice: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है।', wrongLang: 'यह कहानी हिंदी में उपलब्ध नहीं है।',
+  aboutHtml: `<p>हर दिन एक सच्ची कहानी: आज ही की तारीख को, आपके सबसे पास क्या हुआ था।</p>|<h3>यह ऐप क्यों</h3><p>हम रोज़ इतिहास के पास से गुज़रते हैं और हमें पता नहीं चलता। यह छोटा-सा रोज़ का आश्चर्य आपके आसपास को और दिलचस्प बनाता है।</p><h3>कैसे इस्तेमाल करें</h3><ol><li><strong>बताएँ कि आप कहाँ हैं</strong><span><b>मेरी लोकेशन इस्तेमाल करें</b> दबाएँ, या शहर चुनें।</span></li><li><strong>साल का अंदाज़ा लगाएँ</strong><span>एक मौका, फिर पर्दा उठता है।</span></li><li><strong>पट्टिका घुमाएँ</strong><span>उसे बगल में खींचें। पीछे आपका अपना रिकॉर्ड है।</span></li><li><strong>वहाँ जाएँ</strong><span><b>मुझे वहाँ ले चलो</b> रास्ता दिखाता है। पहुँचकर <b>मैं यहाँ हूँ</b> दबाएँ और मुहर पाएँ।</span></li><li><strong>संग्रह बनाएँ</strong><span>हर पट्टिका आपके <b>संग्रह</b> में और ग्लोब पर रहती है।</span></li></ol><h3>जानने लायक</h3><p class="small">कहानियाँ विकिपीडिया और विकिडेटा से आती हैं। कुछ शीर्षक सिर्फ़ अंग्रेज़ी में हैं। आपकी लोकेशन, संग्रह और फ़ोटो आपके डिवाइस पर ही रहते हैं। ब्राउज़र का डेटा मिटाने पर संग्रह भी मिट जाता है।</p>`
+}};
+const LANG = (() => { const w = store.get().lang || (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2)).find(l => TEXT[l]); return TEXT[w] ? w : 'en'; })();
+const T = TEXT[LANG], num = (n, d = 0) => n.toLocaleString(T.loc, {maximumFractionDigits: d});
+const yearText = y => y < 0 ? `${-y} ${T.bc}` : String(y);
+const shortDate = t => new Date(t).toLocaleDateString(T.loc === 'en' ? 'en-GB' : T.loc, {day: 'numeric', month: 'short', year: 'numeric'});
+document.documentElement.lang = LANG;
+for (const e of document.querySelectorAll('[data-t]')) e.textContent = T[e.dataset.t];
+for (const e of document.querySelectorAll('[data-l]')) { e.setAttribute('aria-label', T[e.dataset.l]); if (e.title) e.title = T[e.dataset.l]; }
 async function getJSON(url, ms = 10000, opts = {}) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try {
@@ -356,13 +633,13 @@ function bearing(a, b) {
   const l = rad(b.lon - a.lon), p = rad(a.lat), q = rad(b.lat);
   return (Math.atan2(Math.sin(l) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(l)) * 180 / Math.PI + 360) % 360;
 }
-const compass = b => ['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(b / 45) % 8];
+const compass = b => T.dirs[Math.round(b / 45) % 8];
 const miles = /-(US|GB|LR)$/i.test(navigator.language || '');
 function distText(d) {
-  if (miles) { const m = d * .62137; return m < .19 ? `${Math.max(50, Math.round(m * 1760 / 50) * 50)} yards` : `${fmt(m)} ${fmt(m) === '1' ? 'mile' : 'miles'}`; }
+  if (miles) { const m = d * .62137; return m < .19 ? `${Math.max(50, Math.round(m * 1760 / 50) * 50)} ${T.yard}` : `${fmt(m)} ${fmt(m) === '1' ? T.mile : T.milesW}`; }
   return d < .95 ? `${Math.max(50, Math.round(d * 20) * 50)} m` : `${fmt(d)} km`;
 }
-const fmt = n => n < 10 ? String(+n.toFixed(1)) : Math.round(n).toLocaleString('en');
+const fmt = n => num(n, n < 10 ? 1 : 0);
 const safeUrl = u => typeof u === 'string' && u.startsWith('https://') ? u : '';
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
@@ -376,15 +653,15 @@ function dayOf(offset = 0) {
 }
 function mk(d, year) {
   const mm = pad(d.getMonth() + 1), dd = pad(d.getDate());
-  return {mm, dd, year, key: `${year}-${mm}-${dd}`, label: `${d.getDate()} ${d.toLocaleString('en', {month: 'long'})}`};
+  return {mm, dd, year, key: `${year}-${mm}-${dd}`, label: `${d.getDate()}${LANG === 'de' ? '.' : ''} ${d.toLocaleString(T.loc, {month: 'long'})}`};
 }
 
 /* ───────────── Source 1: Wikipedia's On this day ───────────── */
-const BROAD = /\b(country|sovereign state|continent|ocean|sea|kingdom in|republic in|empire|federal state|state of|u\.?s\.? state|province|region|constituent|peninsula|former|dynasty|island country|autonomous community)\b/i;
-const TOWN = /\b(city|town|capital|village|municipality|commune|borough|district|county)\b/i;
-const EVENT = /\b(battle|siege|disaster|accident|crash|collision|earthquake|fire|explosion|attack|bombing|massacre|riots?|protests?|treaty|trial|flood|eruption|tsunami|raid|uprising|revolt|rebellion|strike|wreck|sinking|expedition|flight|mission|incident|event|assassination|murder|election|coup|ceremony|festival|exhibition|collapse)\b/i;
+const BROAD = /\b(country|sovereign state|continent|ocean|sea|kingdom in|republic in|empire|federal state|state of|u\.?s\.? state|province|region|constituent|peninsula|former|dynasty|island country|autonomous community|Staat|Bundesland|Kontinent|Ozean|Meer|Republik|Königreich|Provinz|Halbinsel|ehemalige[rs]?|Inselstaat|Kanton)\b/i;
+const TOWN = /\b(city|town|capital|village|municipality|commune|borough|district|county|Stadt|Hauptstadt|Großstadt|Gemeinde|Dorf|Landkreis|Kreisstadt|Bezirk|Ort|Ortsteil|Stadtteil)\b/i;
+const EVENT = /\b(battle|siege|disaster|accident|crash|collision|earthquake|fire|explosion|attack|bombing|massacre|riots?|protests?|treaty|trial|flood|eruption|tsunami|raid|uprising|revolt|rebellion|strike|wreck|sinking|expedition|flight|mission|incident|event|assassination|murder|election|coup|ceremony|festival|exhibition|collapse)\b|schlacht|belagerung|unglück|katastrophe|absturz|erdbeben|brand\b|anschlag|massaker|unruhen|aufstand|vertrag|prozess|flut|ausbruch|attentat|revolution|streik|untergang|expedition|mission|ereignis|ermordung|putsch|ausstellung/i;
 
-function fromFeed(feed, me, day) {
+function fromFeed(feed, me, day, l = 'en') {
   const out = [], seen = new Set();
   for (const kind of ['selected', 'events']) for (const ev of feed[kind] || []) {
     const id = ev.year + (ev.text || '').slice(0, 40);
@@ -404,8 +681,8 @@ function fromFeed(feed, me, day) {
     const d = km(me, spot.at);
     out.push({
       from: 'wikipedia', year: ev.year, lat: spot.at.lat, lon: spot.at.lon, spot: name(spot.p),
-      head: ev.text.replace(/\s*\([^()]*\b(pictured|shown|depicted)\b[^()]*\)/gi, '').trim(),
-      title: name(main), extract: main.extract || '', lang: 'en', page: main.titles.canonical || main.title,
+      head: ev.text.replace(/\s*\([^()]*\b(pictured|shown|depicted|im Bild|Bild)\b[^()]*\)/gi, '').trim(),
+      title: name(main), extract: main.extract || '', lang: l, headLang: l, feedLang: l, page: main.titles.canonical || main.title,
       img: main.thumbnail?.source || '',
       score: (d + 1) * (kind === 'selected' ? .5 : .6)
     });
@@ -413,6 +690,12 @@ function fromFeed(feed, me, day) {
   return out;
 }
 const name = p => p.titles?.normalized || (p.title || '').replace(/_/g, ' ');
+
+/* German has its own feed. Hindi has none, so it reads the English one and swaps in Hindi articles later. */
+async function feed(l, day) {
+  try { const f = await hedge(FEEDS.map(u => () => getJSON(u(l, day.mm, day.dd))), 4000); f.lang = l; if (l === 'en' || (f.events || []).length) return f; } catch (e) { if (l === 'en') throw e; }
+  return feed('en', day);
+}
 
 /* ───────────── Source 2: Wikidata, within 100 km ─────────────
    Asking for exact dates (one per year) is an index lookup, so it stays quick even in dense cities.
@@ -455,29 +738,29 @@ async function fromWikidata(me, day) {
   }
   const top = [...best.values()].sort((a, b) => a.score - b.score).slice(0, 30);
   if (!top.length) return [];
-  const lang = (navigator.language || 'en').slice(0, 2);
-  const info = (await getJSON('https://www.wikidata.org/w/api.php?' + new URLSearchParams({
-    action: 'wbgetentities', ids: top.map(t => t.id).join('|'), props: 'labels|descriptions|sitelinks', languages: 'en', languagefallback: '1', format: 'json', origin: '*'
-  }))).entities || {};
-  return top.flatMap(t => {
-    const e = info[t.id]; if (!e) return [];
-    const wikis = Object.values(e.sitelinks || {}).filter(s => /^[a-z]{2,3}wiki$/.test(s.site));
-    const art = wikis.find(s => s.site === 'enwiki') || wikis.find(s => s.site === lang + 'wiki') || wikis[0];
-    const label = e.labels?.en?.value || art?.title; if (!label) return [];
-    const desc = e.descriptions?.en?.value || '';
-    return [{
-      from: 'wikidata', id: t.id, year: t.year, lat: t.lat, lon: t.lon, spot: label, title: label, desc,
-      head: t.kind === 'event' ? cap(label) : t.kind === 'opened' ? `${cap(label)} opened.` : `The story of ${label} began here.`,
-      extract: '', lang: art ? art.site.replace('wiki', '') : '', page: art ? art.title : '',
-      score: t.score * (DULL.test(desc) ? 4 : 1) * (art ? (art.site === 'enwiki' ? 1 : 1.6) : 10)
-    }];
-  });
+  const info = await entities(top.map(t => t.id));
+  return top.flatMap(t => { const s = info[t.id] && fromEntity(info[t.id], t); return s ? [s] : []; });
+}
+const entities = async (ids, more = '') => (await getJSON('https://www.wikidata.org/w/api.php?' + new URLSearchParams({
+  action: 'wbgetentities', ids: ids.join('|'), props: 'labels|descriptions|sitelinks' + more, languages: LANG === 'en' ? 'en' : LANG + '|en', languagefallback: '1', format: 'json', origin: '*'
+}))).entities || {};
+function fromEntity(e, t) {
+  const wikis = Object.values(e.sitelinks || {}).filter(s => /^[a-z]{2,3}wiki$/.test(s.site)), mine = (navigator.language || 'en').slice(0, 2);
+  const art = [LANG, 'en', mine].map(l => wikis.find(s => s.site === l + 'wiki')).find(Boolean) || wikis[0];
+  const lab = e.labels?.[LANG] || e.labels?.en, label = lab?.value || art?.title; if (!label) return null;
+  const own = !lab?.language || lab.language === LANG, H = own ? T : TEXT.en, desc = (e.descriptions?.[LANG] || e.descriptions?.en)?.value || '';
+  return {
+    from: 'wikidata', id: t.id, year: t.year, lat: t.lat, lon: t.lon, spot: label, title: label, desc, headLang: own ? LANG : 'en',
+    head: t.kind === 'event' ? cap(label) : cap(t.kind === 'opened' ? H.opened(label) : H.began(label)),
+    extract: '', lang: art ? art.site.replace('wiki', '') : '', page: art ? art.title : '',
+    score: t.score * (DULL.test(desc) ? 4 : 1) * (art ? (art.site === 'enwiki' || art.site === LANG + 'wiki' ? 1 : 1.6) : 10)
+  };
 }
 
 /* ───────────── Pick one, then fetch its story ───────────── */
 async function findStory(me, day) {
   const [a, b] = await Promise.allSettled([
-    hedge(FEEDS.map(f => () => getJSON(f(day.mm, day.dd))), 4000).then(f => fromFeed(f, me, day)),
+    feed(LANG === 'de' ? 'de' : 'en', day).then(async f => { const l = fromFeed(f, me, day, f.lang); return l.length || f.lang === 'en' ? l : fromFeed(await feed('en', day), me, day); }),
     Promise.race([fromWikidata(me, day), wait(15000).then(() => { throw new Error('Wikidata is slow'); })])
   ]);
   for (const r of [a, b]) if (r.status === 'rejected') console.warn('Source unavailable:', r.reason);
@@ -486,6 +769,15 @@ async function findStory(me, day) {
   if (!all.length) { const e = new Error('none'); e.offline = !complete; throw e; }
   const s = all[0];
   s.complete = complete;
+  return enrich(s);
+}
+/* Fills in the article's opening text and photo, in your language when there is one */
+async function enrich(s) {
+  s.key = keyOf(s); // fixed before the article may change
+  if (s.page && s.lang !== LANG) try {
+    const r = await getJSON(`https://${s.lang}.wikipedia.org/w/api.php?` + new URLSearchParams({action: 'query', prop: 'langlinks', lllang: LANG, titles: s.page, redirects: '1', format: 'json', formatversion: '2', origin: '*'}), 5000);
+    const t = r.query?.pages?.[0]?.langlinks?.[0]?.title; if (t) { s.lang = LANG; s.page = t; s.title = t; s.extract = ''; }
+  } catch (e) { console.warn('No translation found:', e); }
   if (s.page) try {
     const r = await getJSON(`https://${s.lang}.wikipedia.org/w/api.php?` + new URLSearchParams({
       action: 'query', prop: 'extracts|pageimages', exintro: '1', explaintext: '1', piprop: 'thumbnail|name', pithumbsize: '960', titles: s.page, redirects: '1', format: 'json', formatversion: '2', origin: '*'
@@ -514,9 +806,9 @@ function loadMap() {
     const css = Object.assign(document.createElement('link'), {rel: 'stylesheet', href: MAPLIBRE + '.css', crossOrigin: 'anonymous', integrity: SRI.css});
     document.head.prepend(css);
     await new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), {src: MAPLIBRE + '.js', crossOrigin: 'anonymous', integrity: SRI.js, onload: ok, onerror: no})));
-    map = new maplibregl.Map({container: 'map', style: STYLE, attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 60,
+    map = new maplibregl.Map({container: 'map', style: STYLE, attributionControl: false, maxPitch: 72,
       center: [-new Date().getTimezoneOffset() / 4, 38], zoom: 1.6}); // a rough guess from the clock, until we know better
-    map.touchZoomRotate.disableRotation();
+    map.touchPitch.enable();
     map.addControl(new maplibregl.AttributionControl({compact: false}), innerWidth < 900 ? 'top-right' : 'bottom-right');
     await new Promise((ok, no) => { map.once('style.load', ok); map.once('error', e => { if (!map.isStyleLoaded()) no(e.error); }); setTimeout(() => no(new Error('Map timed out')), 15000); });
     try { map.setProjection({type: 'globe'}); } catch {} // far-off stories arc across a globe; close up it is a normal map
@@ -609,13 +901,13 @@ function fitWay() {
 }
 let shown = 0, view = '', scene = null;
 function seeWay(ms) {
-  view = 'way'; $('look').textContent = 'See the place'; map.stop();
+  view = 'way'; $('look').textContent = T.seePlace; map.stop();
   const was = {center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding()}, to = fitWay();
   if (!ms || calm) return map.jumpTo(to);
   map.jumpTo(was); map.flyTo({...to, duration: ms});
 }
 function seePlace(ms) {
-  view = 'place'; $('look').textContent = 'See the way there'; map.stop();
+  view = 'place'; $('look').textContent = T.seeWay; map.stop();
   const to = {center: scene.end, zoom: innerWidth >= 900 ? 16.3 : 15.7, pitch: 58, bearing: scene.turn, padding: free()};
   if (calm) return map.jumpTo(to);
   const mine = shown;
@@ -627,10 +919,14 @@ async function drawMap(me, s, still) {
   if (!await loadMap() || turn !== shown) return;
   clearMap();
   const path = arc(me, s), end = path[path.length - 1];
-  scene = {path, end, turn: (bearing(me, s) + 540) % 360 - 180};
+  scene = {path, end, turn: me.none ? 30 : (bearing(me, s) + 540) % 360 - 180};
+  if (me.none) { // someone else's story, and we don't know where you are: straight to the place
+    pin('event', s.spot.length > 44 ? s.spot.slice(0, 42).trim() + '…' : s.spot, end); $('row').classList.remove('left'); $('look').hidden = true;
+    map.jumpTo({center: end, zoom: 12.5, pitch: 0, bearing: 0, padding: free()}); return seePlace(still ? 0 : 3200);
+  }
   seeWay(0);
   const west = bearing(me, s) > 180; // keep your label and the button clear of the line
-  pin('me' + (west ? '' : ' flip'), me.name || 'You', path[0]); $('row').classList.toggle('left', west);
+  pin('me' + (west ? '' : ' flip'), me.name || T.you, path[0]); $('row').classList.toggle('left', west);
   const land = () => { pin('event', s.spot.length > 44 ? s.spot.slice(0, 42).trim() + '…' : s.spot, end); $('look').hidden = false; };
   $('look').hidden = true;
   const src = map.getSource('way');
@@ -689,28 +985,92 @@ const cloth = (() => {
 })();
 new ResizeObserver(() => { if (!$('veil').hidden) cloth.draw(); }).observe($('cloth'));
 
-/* Light slides over the enamel as you move the pointer, tilt the phone or scroll */
-const shine = x => $('plaque').style.setProperty('--gx', Math.max(-1, Math.min(1, x)).toFixed(3));
-if (!calm) {
-  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') shine(e.clientX / innerWidth * 1.4 - .6); }, {passive: true});
-  addEventListener('deviceorientation', e => { if (e.gamma != null) shine(e.gamma / 32 - .2); }, {passive: true});
-  addEventListener('scroll', () => shine(-.35 + scrollY / 420), {passive: true});
-}
+/* ───────────── The collection ─────────────
+   Every unveiled plaque, on this device only. It holds the name of the place you looked from, never your position. */
+const KEPT = 'once-here:kept';
+const keyOf = s => s.key || (s.from === 'wikidata' ? s.id : `${s.year}-${s.page}`);
+const kept = {
+  all() { try { return JSON.parse(localStorage.getItem(KEPT)) || []; } catch { return []; } },
+  id: (s, day) => `${day.mm}-${day.dd}|${keyOf(s)}`,
+  find(id) { return kept.all().find(k => k.kid === id); },
+  save(list) {
+    for (let cut = 0; ; cut += 20) try { localStorage.setItem(KEPT, JSON.stringify(list)); return true; }
+      catch { if (cut > list.length) return false; list = list.map((k, i) => i < cut + 20 ? {...k, extract: ''} : k); } // no room: the oldest texts go first, the plaques stay
+  },
+  add(s, day, me, guess) {
+    const id = kept.id(s, day), old = kept.find(id); if (old) return old;
+    const {year, lat, lon, spot, title, head, headLang, lang, page, img, imgPage, ratio, from, desc} = s;
+    const k = {kid: id, key: keyOf(s), md: `${day.mm}-${day.dd}`, at: Date.now(), place: me && !me.none && me.name || '', guess, id: s.id, year, lat, lon, spot, title, head, headLang, lang, page, img, imgPage, ratio, from, desc, extract: paragraphs(s.extract || '').join('\n'), feedLang: s.feedLang};
+    if (!kept.save([...kept.all(), k])) toast(T.full);
+    navigator.storage?.persist?.().catch(() => {});
+    return k;
+  },
+  edit(id, patch) { return kept.save(kept.all().map(k => k.kid === id ? {...k, ...patch} : k)); },
+  drop(id) { kept.save(kept.all().filter(k => k.kid !== id)); pics.del(id).catch(() => {}); }
+};
+/* Your photos are too large for localStorage */
+const pics = (() => {
+  const open = () => new Promise((ok, no) => { const r = indexedDB.open('once-here', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const act = async (mode, fn) => { const db = await open(); try { return await new Promise((ok, no) => { const t = db.transaction('photos', mode), r = fn(t.objectStore('photos')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };
+  return {get: k => act('readonly', s => s.get(k)), put: (k, v) => act('readwrite', s => s.put(v, k)), del: k => act('readwrite', s => s.delete(k))};
+})();
+
+/* ───────────── Turning the plaque ─────────────
+   A spring pulls it to face you; dragging spins it, and it settles on the front or the back. */
+const EDGE = 10;
+for (let i = EDGE; i > 0; i--) { const d = document.createElement('div'); d.className = 'slab'; d.style.setProperty('--i', i); $('plaque').prepend(d); }
+const tilt = (() => {
+  const p = $('plaque'), st = $('stage'); let rx = 0, ry = 0, vx = 0, vy = 0, tx = 0, ty = 0, side = 0, drag = null, raf = 0, last = 0;
+  const paint = () => {
+    const a = rad(ry), face = Math.cos(a);
+    st.style.setProperty('--rx', rx.toFixed(2)); st.style.setProperty('--ry', ry.toFixed(2)); st.style.setProperty('--turned', (1 - Math.abs(face)).toFixed(3));
+    st.style.setProperty('--ex', (-Math.sin(a) * 1.6 * Math.sign(face || 1)).toFixed(3)); st.style.setProperty('--ey', (.55 + rx / 26).toFixed(3));
+    p.style.setProperty('--gx', Math.max(-1, Math.min(1, Math.sin(a) * 2.6 - .3)).toFixed(3));
+  };
+  const step = now => {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
+    if (!drag) { vy += ((side + ty - ry) * 60 - vy * 9) * dt; ry += vy * dt; }
+    vx += ((tx - rx) * 60 - vx * 11) * dt; rx += vx * dt; paint();
+    if (drag || Math.abs(vx) + Math.abs(vy) > .05 || Math.abs(side + ty - ry) + Math.abs(tx - rx) > .05) raf = requestAnimationFrame(step); else raf = 0;
+  };
+  const wake = () => { if (calm) { rx = 0; ry = side; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const settle = to => { side = to; $('back').setAttribute('aria-hidden', String(!(Math.round(to / 180) % 2))); $('front').setAttribute('aria-hidden', String(!!(Math.round(to / 180) % 2))); wake(); };
+  p.addEventListener('pointerdown', e => { if (e.button) return; drag = {x: e.clientX, y: e.clientY, from: ry, on: false, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, v: 0}; });
+  addEventListener('pointermove', e => {
+    if (!drag) { if (e.pointerType === 'mouse') { ty = (e.clientX / innerWidth - .5) * 22; tx = (.5 - e.clientY / innerHeight) * 14; wake(); } return; }
+    if (e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) { if (Math.abs(dx) < 7) return; drag.on = true; try { p.setPointerCapture(drag.id); } catch {} }
+    const dt = Math.max(1, e.timeStamp - drag.lt); drag.v = drag.v * .5 + (e.clientX - drag.lx) / dt * .5; drag.lx = e.clientX; drag.lt = e.timeStamp;
+    if (calm) return; ry = drag.from + dx * .62; vy = 0; wake();
+  }, {passive: true});
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.on) return;
+    if (calm) return Math.abs(d.lx - d.x) > 60 && settle(side + 180);
+    vy = d.v * 620; settle(Math.max(side - 180, Math.min(side + 180, Math.round((ry + d.v * 110) / 180) * 180)));
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  addEventListener('deviceorientation', e => { if (calm || drag || e.gamma == null || Math.abs(e.gamma) > 80) return; const y = Math.max(-13, Math.min(13, e.gamma * .45)), x = Math.max(-9, Math.min(9, (e.beta - 45) * -.25)); if (Math.abs(y - ty) + Math.abs(x - tx) < .6) return; ty = y; tx = x; wake(); }, {passive: true});
+  addEventListener('scroll', () => { if (calm || scrollY > 900) return; tx = Math.min(26, scrollY / 11); wake(); }, {passive: true});
+  paint();
+  return {turn: () => settle(side + 180), enter(big) { side = 0; settle(0); if (calm) return; ry = big ? -74 : -28; rx = big ? 22 : 8; vx = vy = 0; wake(); }, get back() { return !!(Math.round(side / 180) % 2); }};
+})();
+$('turn').onclick = () => tilt.turn();
 
 /* ───────────── The plaque ───────────── */
 let current = null, spin = 0, job = 0;
-function face({date, year, head, sub, acts, fine, moving}) {
-  clearInterval(spin); current = null;
+function face({date, year, head, sub, acts, fine, moving, grid, lang}) {
+  clearInterval(spin); current = null; hush(); $('sent').hidden = true; $('vHead').lang = lang || LANG; $('acts').classList.toggle('grid', !!grid); $('vHead').dataset.len = grid ? head.length < 90 ? 'm' : 'l' : ''; dock();
   $('vDate').textContent = date; $('vHead').textContent = head;
   $('vYear').hidden = year == null; if (year != null) setYear($('vYear'), year);
   for (const [id, v] of [['sub', sub], ['fine', fine]]) { $(id).hidden = !v; $(id).textContent = v || ''; }
   $('acts').hidden = !acts; $('acts').replaceChildren(...(acts || []).map(([t, fn], i) => {
-    const b = document.createElement('button'); b.className = 'btn' + (i ? ' line' : ''); b.textContent = t; b.onclick = fn; return b;
+    const b = document.createElement('button'); b.className = 'btn' + (grid ? i === acts.length - 1 ? ' line' : '' : i ? ' line' : ''); b.textContent = t; b.onclick = fn; return b;
   }));
   $('plaque').classList.add('wait'); $('plaque').hidden = true; $('post').hidden = $('story').hidden = $('row').hidden = true;
   cloth.close(moving);
 }
-function setYear(e, y) { e.textContent = Math.abs(y); if (y < 0) { const s = document.createElement('small'); s.textContent = 'BC'; e.append(s); } }
+function setYear(e, y) { e.textContent = Math.abs(y); if (y < 0) { const s = document.createElement('small'); s.textContent = T.bc; e.append(s); } }
 /* One tick per decade between then and now (per century for older stories) */
 function ruler(from, to) {
   const gap = to - from, unit = gap > 400 ? 100 : gap > 40 ? 10 : 1, NS = 'http://www.w3.org/2000/svg', out = [];
@@ -722,84 +1082,91 @@ function ruler(from, to) {
 
 function showIntro() {
   $('placeBtn').hidden = true;
-  face({date: dayOf().label, head: 'Something happened near you on this day.', sub: 'Share your location to unveil the closest story from history. There is a new one every day.',
-    acts: [['Use my location', locate], ['Choose a city instead', () => openSearch()]],
-    fine: 'Your location is saved only on this device. It is rounded to about 1 km before we search with it.'});
+  face({date: dayOf().label, head: T.introH, sub: T.introS, acts: [[T.gps, locate], [T.cityInstead, () => openSearch()]], fine: T.introF});
   turnGlobe();
 }
 function showLooking(me, day) {
-  face({date: day.label, year: day.year, head: me.name ? `Looking around ${me.name}` : 'Looking around you', sub: `Going back through the years, ${miles ? '60 miles' : '100 km'} in every direction.`, moving: true});
+  face({date: day.label, year: day.year, head: me.name ? T.lookName(me.name) : T.lookYou, sub: T.lookS(miles ? T.r60 : T.r100), moving: true});
   if (!calm) { let y = day.year; spin = setInterval(() => { y -= 1 + Math.floor(Math.random() * 4); if (y < 1583) y = day.year; setYear($('vYear'), y); }, 55); }
 }
-function showStory(me, s, day) {
-  clearInterval(spin); current = {me, s, day};
-  const d = km(me, s), b = bearing(me, s), from = me.name ? `central ${me.name}` : 'you', ago = day.year - s.year - (s.year < 0 ? 1 : 0), n = s.head.length;
+function showStory(me, s, day, {guess, sent, old} = {}) {
+  clearInterval(spin); hush(); current = {me, s, day, id: kept.id(s, day)};
+  const d = km(me, s), b = bearing(me, s)
+    , ago = day.year - s.year - (s.year < 0 ? 1 : 0), n = s.head.length;
   $('date').textContent = day.label; setYear($('year'), s.year);
-  $('head').textContent = s.head; $('head').dataset.len = n < 58 ? '' : n < 110 ? 'm' : n < 190 ? 'l' : 'xl';
-  $('dist').textContent = d < .05 ? 'Right here' : distText(d);
-  const mins = Math.max(1, Math.round(d * 1.3 / 4.8 * 60)), how = d < 4 ? `, ${mins} min on foot` : '';
-  $('dir').textContent = d < .05 ? (me.name ? `in the middle of ${me.name}` : 'where you are now') : `${compass(b)} of ${from}${how}`;
+  $('head').textContent = s.head; $('head').lang = s.headLang || s.lang || 'en'; $('head').dataset.len = n < 58 ? '' : n < 110 ? 'm' : n < 190 ? 'l' : 'xl';
+  $('dist').textContent = d < .05 ? T.rightHere : distText(d);
+  const mins = Math.max(1, Math.round(d * 1.3 / 4.8 * 60)), how = d < 4 ? T.foot(mins) : '';
+  $('dir').textContent = d < .05 ? (me.name ? T.midOf(me.name) : T.whereYou) : `${T.dir(compass(b), me.name)}${how}`;
   $('post').classList.toggle('west', b > 180);
-  $('plaque').hidden = $('post').hidden = $('row').hidden = false; $('plaque').classList.remove('wait');
+  $('plaque').hidden = $('row').hidden = false; $('post').hidden = !!me.none; $('post').classList.remove('in'); $('plaque').classList.remove('wait');
   $('needle').style.transform = 'rotate(0deg)';
-  requestAnimationFrame(() => requestAnimationFrame(() => $('needle').style.transform = `rotate(${b > 180 ? b - 360 : b}deg)`));
-  const id = spotKey(me, day), seen = store.get().seen === id; // the unveiling happens once per story
-  cloth.part(seen); store.set({seen: id});
-  if (!seen) { navigator.vibrate?.(14); $('hear').textContent = `${day.label} ${s.year}. ${s.head} ${$('dist').textContent} ${$('dir').textContent}.`; }
-  $('spanY').textContent = s.year < 0 ? `${-s.year} BC` : s.year; $('spanN').textContent = `${ago.toLocaleString('en')} ${ago === 1 ? 'year' : 'years'}`; ruler(s.year, day.year);
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('needle').style.transform = `rotate(${b > 180 ? b - 360 : b}deg)`; $('post').classList.add('in'); }));
+  const id = spotKey(me, day), seen = old || !!kept.find(current.id); // the unveiling happens once per story
+  cloth.part(seen); tilt.enter(!seen); if (!old && !me.none && !sent) store.set({seen: id});
+  kept.add(s, day, me, guess); marks(); pair(); dock(); if (guess != null) toast(guessLine(guess, s.year));
+  $('sent').hidden = !sent && !old && !params().get('date'); $('sentT').textContent = sent ? T.sent : T.other(day.label);
+  if (!seen) { navigator.vibrate?.(14); $('hear').textContent = `${day.label} ${yearText(s.year)}. ${s.head} ${me.none ? '' : `${$('dist').textContent} ${$('dir').textContent}.`}`; }
+  $('spanY').textContent = yearText(s.year); $('spanN').textContent = T.years(num(ago)); ruler(s.year, day.year);
 
   $('title').textContent = s.title;
   const paras = paragraphs(s.extract || '');
-  if (!paras.length) paras.push(s.desc ? cap(s.desc) + '.' : 'No longer account has been written yet.');
+  if (!paras.length) paras.push(s.desc ? cap(s.desc) + '.' : T.noText);
   $('body').replaceChildren(...paras.map(t => { const p = document.createElement('p'); p.textContent = t; p.lang = s.lang || 'en'; return p; }));
-  if (d > RADIUS_KM) { const p = document.createElement('p'); p.textContent = s.complete ? 'Nothing closer is on record for this date.' : 'Local records couldn\'t be reached, so something closer may exist. Open the app again later to check.'; $('body').append(p); }
+  if (T.wrongLang && paras.length && (s.lang || 'en') !== LANG) { const p = document.createElement('p'); p.style.color = 'var(--soft)'; p.textContent = T.wrongLang; $('body').prepend(p); }
+  if (d > RADIUS_KM && !sent && !old) { const p = document.createElement('p'); p.textContent = s.complete ? T.nothingCloser : T.maybeCloser; $('body').append(p); }
   $('fig').hidden = !safeUrl(s.img);
   if (safeUrl(s.img)) { $('img').onerror = () => $('fig').hidden = true; $('img').classList.remove('in'); $('img').onload = () => $('img').classList.add('in'); $('img').style.aspectRatio = s.ratio || ''; $('img').src = s.img; $('img').alt = s.title; $('credit').href = s.imgPage || article(s); }
-  $('walk').hidden = d > RADIUS_KM;
+  $('walk').hidden = d > RADIUS_KM && !me.none;
   $('walk').href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
   const a = document.createElement('a'); a.href = article(s); a.target = '_blank'; a.rel = 'noopener';
-  a.textContent = s.page ? 'Read the full article on Wikipedia' : 'See the record on Wikidata';
-  $('source').replaceChildren(a, s.page ? '. Text is an extract, shared under CC BY-SA 4.0.' : '.');
+  a.textContent = s.page ? T.wiki : T.wikidata;
+  $('source').replaceChildren(a, s.page ? T.licence : '');
   $('story').hidden = false;
   drawMap(me, s);
 }
 const article = s => s.page ? `https://${s.lang}.wikipedia.org/wiki/${encodeURIComponent(s.page.replace(/ /g, '_'))}` : `https://www.wikidata.org/wiki/${s.id}`;
 
 /* ───────────── Flow ───────────── */
-const spotKey = (me, day) => `${day.key}@${me.lat.toFixed(2)},${me.lon.toFixed(2)}`;
+const spotKey = (me, day) => `${day.key}@${me.lat.toFixed(2)},${me.lon.toFixed(2)}${LANG === 'en' ? '' : ',' + LANG}`;
+const peeked = {}; // other days, kept only while the page is open
 function remember(me, day, s) {
+  if (params().get('date')) return void (peeked[spotKey(me, day)] = s);
   const old = Object.entries(store.get().stories || {}).filter(([k]) => k !== spotKey(me, day)).sort(([a], [b]) => a < b ? -1 : 1).slice(-4);
   store.set({stories: {...Object.fromEntries(old), [spotKey(me, day)]: s}});
 }
+const aim = me => { const turn = job; loadMap().then(m => { if (m && turn === job && !current) m.easeTo({center: [me.lon, me.lat], zoom: 9, pitch: 0, bearing: 0, padding: free(), duration: calm ? 0 : 2500}); }); };
 async function run(me) {
+  if (params().get('story')) goDay();
+  leaveShelf();
   const turn = ++job, day = dayOf();
   const past = (store.get().places || []).filter(p => p.name !== me.name);
   store.set({me, places: me.name ? [me, ...past].slice(0, 4) : past});
-  $('placeName').textContent = me.name || 'Near you'; $('placeBtn').hidden = false;
-  $('placeBtn').setAttribute('aria-label', `${me.name || 'Near you'}. Change place`);
-  const kept = store.get().stories?.[spotKey(me, day)];
-  if (kept) { showStory(me, kept, day); return prepareTomorrow(me, turn); }
+  $('placeName').textContent = me.name || T.nearYou; $('placeBtn').hidden = false;
+  $('placeBtn').setAttribute('aria-label', T.place(me.name || T.nearYou));
+  const ready = peeked[spotKey(me, day)] || store.get().stories?.[spotKey(me, day)];
+  if (ready) { shown++; clearMap(); aim(me); present(me, ready, day); return prepareTomorrow(me, turn); }
   shown++; clearMap(); showLooking(me, day);
-  loadMap().then(m => { if (m && turn === job && !current) m.easeTo({center: [me.lon, me.lat], zoom: 9, pitch: 0, bearing: 0, padding: free(), duration: calm ? 0 : 2500}); });
-  const slow = setTimeout(() => { if (turn === job) $('sub').textContent = 'Still looking. The archives are slow to answer right now.'; }, 5000);
+  aim(me);
+  const slow = setTimeout(() => { if (turn === job) $('sub').textContent = T.slow; }, 5000);
   try {
     const s = await findStory(me, day);
     if (turn !== job) return;
     if (s.complete) remember(me, day, s);
-    showStory(me, s, day); prepareTomorrow(me, turn);
+    present(me, s, day); prepareTomorrow(me, turn);
   } catch (e) {
     if (turn !== job) return;
     console.warn(e);
     face(e.message === 'none' && !e.offline
-      ? {date: day.label, head: 'No recorded story for this date.', sub: 'Try another place, or come back tomorrow.', acts: [['Choose a city', () => openSearch()]]}
-      : {date: day.label, head: "Couldn't reach the archives.", sub: navigator.onLine === false ? 'You are offline. Connect to unveil today\'s story.' : 'Check your connection, then try again.', acts: [['Try again', () => run(me)], lastStory() ? ['Open your last story', openLast] : ['Choose a city', () => openSearch()]]});
+      ? {date: day.label, head: T.none, sub: T.noneS, acts: [[T.city, () => openSearch()]]}
+      : {date: day.label, head: T.fail, sub: navigator.onLine === false ? T.offline : T.check, acts: [[T.again, () => run(me)], lastStory() ? [T.last, openLast] : [T.city, () => openSearch()]]});
   } finally { clearTimeout(slow); }
 }
 /* Offline on a new day: the most recent story is still here */
 function lastStory() { return Object.entries(store.get().stories || {}).filter(([k]) => k.slice(0, 10) < dayOf().key).sort(([a], [b]) => a < b ? 1 : -1)[0]; }
 function openLast() {
   const [k, s] = lastStory(), [y, m, d] = k.slice(0, 10).split('-').map(Number), [lat, lon] = k.slice(11).split(',').map(Number), me = store.get().me;
-  showStory(me && Math.abs(me.lat - lat) < .02 && Math.abs(me.lon - lon) < .02 ? me : {lat, lon}, s, mk(new Date(y, m - 1, d), y));
+  showStory(me && Math.abs(me.lat - lat) < .02 && Math.abs(me.lon - lon) < .02 ? me : {lat, lon}, s, mk(new Date(y, m - 1, d), y), {old: true});
 }
 addEventListener('online', () => { if (map) return; mapReady = null; $('mapNote').hidden = true; $('map').hidden = false; $('map').replaceChildren(); if (current) drawMap(current.me, current.s, true); });
 /* Fetch tomorrow's story quietly, so the next visit opens straight onto it */
@@ -814,11 +1181,11 @@ const fix = () => new Promise((ok, no) => navigator.geolocation ? navigator.geol
   p => ok({lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), gps: true}), no, {timeout: 12000, maximumAge: 600000}) : no({code: 0}));
 async function locate() {
   if ($('dlg').open) $('dlg').close();
-  const b = $('acts').querySelector('button'); if (b) { b.textContent = 'Finding you'; b.disabled = true; }
+  const b = $('acts').querySelector('button'); if (b) { b.textContent = T.finding; b.disabled = true; }
   try { run(await fix()); }
   catch (e) {
-    if (b) { b.textContent = 'Use my location'; b.disabled = false; }
-    openSearch(e.code === 1 ? 'Location is blocked for this site. Choose a city instead.' : "Your location couldn't be found. Choose a city instead.");
+    if (b) { b.textContent = T.gps; b.disabled = false; }
+    openSearch(e.code === 1 ? T.blocked : T.notFound);
   }
 }
 
@@ -835,22 +1202,22 @@ function option(name, note, place) {
   b.textContent = name; s.textContent = note || ''; if (note) b.append(s); b.onclick = () => pick(place); li.append(b); return li;
 }
 function recents() {
-  const list = (store.get().places || []).filter(p => p.name !== store.get().me?.name), h = document.createElement('h3'); h.textContent = 'Recent places';
+  const list = (store.get().places || []).filter(p => p.name !== store.get().me?.name), h = document.createElement('h3'); h.textContent = T.recent;
   $('hits').replaceChildren(...(list.length ? [h, ...list.map(p => option(p.name, p.note, p))] : []));
 }
 async function search() {
   const q = $('q').value.trim(), turn = ++qTurn;
   if (q.length < 2) { recents(); $('qMsg').textContent = ''; return; }
   try {
-    const r = await getJSON('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({name: q, count: 6, language: 'en', format: 'json'}), 8000);
+    const r = await getJSON('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({name: q, count: 6, language: LANG, format: 'json'}), 8000);
     if (turn !== qTurn) return;
     const list = r.results || [];
-    $('qMsg').textContent = list.length ? '' : `No place called “${q}” found. Check the spelling or try a larger town nearby.`;
+    $('qMsg').textContent = list.length ? '' : T.noCity(q);
     $('hits').replaceChildren(...list.map(c => {
       const note = [c.admin1, c.country].filter((v, i, a) => v && v !== c.name && a.indexOf(v) === i).join(', ');
       return option(c.name, note, {lat: c.latitude, lon: c.longitude, name: c.name, note});
     }));
-  } catch { if (turn === qTurn) $('qMsg').textContent = "City search didn't respond. Check your connection and try again."; }
+  } catch { if (turn === qTurn) $('qMsg').textContent = T.cityFail; }
 }
 $('q').oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(search, 250); };
 $('q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('hits').querySelector('button'); f ? f.click() : search(); } };
@@ -865,10 +1232,10 @@ $('placeBtn').onclick = () => openSearch();
 let toastT;
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600); }
 function shareText() {
-  const {me, s, day} = current, d = km(me, s), y = s.year < 0 ? `${-s.year} BC` : s.year;
-  return `${day.label} ${y}, ${d < .05 ? 'right here' : `${distText(d)} from ${me.name || 'me'}`}: ${s.head}`;
+  const {me, s, day} = current, d = km(me, s);
+  return T.shareText(day.label, yearText(s.year), me.none || d < .05 ? '' : distText(d), me.name, s.head);
 }
-const siteUrl = () => location.origin + location.pathname;
+const siteUrl = () => { const {s, day} = current; return location.origin + location.pathname + '?' + new URLSearchParams({date: `${day.mm}-${day.dd}`, story: keyOf(s), l: s.feedLang || LANG}); };
 /* The city model around the event, without the line that leads back to you */
 function shootMap() {
   if (!map || view !== 'place' || !map.getLayer('way') || map.getZoom() < 14) return Promise.resolve(null);
@@ -923,12 +1290,12 @@ async function makeCard() {
     g.strokeStyle = '#5A3D12'; g.lineWidth = 5; g.beginPath(); g.moveTo(a - 11 * Math.cos(t), b - 11 * Math.sin(t)); g.lineTo(a + 11 * Math.cos(t), b + 11 * Math.sin(t)); g.stroke();
   }
   g.fillStyle = '#fff'; g.textAlign = 'center'; font(650, 62); g.fillText(day.label, W / 2, y + 112);
-  g.save(); g.shadowColor = 'rgba(4,20,62,.5)'; g.shadowOffsetY = 6; g.shadowBlur = 14; const yr = s.year < 0 ? `${-s.year} BC` : String(s.year); let ys = 350; do { ys -= 10; font(850, ys); } while (g.measureText(yr).width > 770); g.fillText(yr, W / 2, y + 125 + 240 * .97); g.restore();
+  g.save(); g.shadowColor = 'rgba(4,20,62,.5)'; g.shadowOffsetY = 6; g.shadowBlur = 14; const yr = yearText(s.year); let ys = 350; do { ys -= 10; font(850, ys); } while (g.measureText(yr).width > 770); g.fillText(yr, W / 2, y + 125 + 240 * .97); g.restore();
   font(700, px); lines.forEach((l, i) => g.fillText(l, W / 2, y + 400 + px * .75 + i * px * 1.08));
   /* sign */
   const d = km(me, s), sy = y + ph + 28, sh = 108, shape = o => { g.beginPath(); g.moveTo(x + 40 + o, sy + o); g.lineTo(x + pw - 40 - o, sy + o); g.lineTo(x + pw - 40 - o, sy + sh - o); g.lineTo(x + 40 + o, sy + sh - o); g.closePath(); };
   g.fillStyle = '#143F9E'; shape(0); g.fill(); g.fillStyle = '#fff'; shape(7); g.fill();
-  g.fillStyle = '#143F9E'; font(850, 70); g.fillText(d < .05 ? 'Right here' : `${distText(d)} from ${me.name ? 'central ' + me.name : 'me'}`, W / 2, sy + 78);
+  g.fillStyle = '#143F9E'; font(850, 70); const say = me.none ? s.spot : d < .05 ? T.rightHere : T.cardDist(distText(d), me.name); for (let z = 70; z > 24 && g.measureText(say).width > pw - 150; z -= 3) font(850, z); g.fillText(say, W / 2, sy + 78);
   /* footer */
   g.fillStyle = night.matches ? 'rgba(13,24,48,.86)' : 'rgba(235,241,249,.9)'; g.fillRect(0, H - 72, W, 72);
   g.fillStyle = night.matches ? '#DCE7FF' : '#143F9E'; g.textAlign = 'left'; font(800, 46); g.fillText('Once Here', 70, H - 21); const nameW = g.measureText('Once Here').width; font(500, 25, text); g.fillText(location.host, 70 + nameW + 20, H - 24);
@@ -944,22 +1311,203 @@ async function openShare() {
     cardFile = new File([blob], `once-here-${s.year}-${day.mm}-${day.dd}.png`, {type: 'image/png'});
     if ($('card').dataset.url) URL.revokeObjectURL($('card').dataset.url);
     $('card').src = $('card').dataset.url = URL.createObjectURL(blob); $('card').alt = `Plaque: ${shareText()}`;
-  } catch (e) { console.warn(e); $('card').alt = "The picture couldn't be made. You can still share the text."; }
+  } catch (e) { console.warn(e); $('card').alt = T.cardFail; }
   $('shareGo').hidden = !navigator.share; $('shareGo').disabled = false; $('shareSave').disabled = !cardFile;
 }
 $('share').onclick = $('share2').onclick = openShare;
 $('shareGo').onclick = async () => {
   const text = shareText(), url = siteUrl();
   try { cardFile && navigator.canShare?.({files: [cardFile]}) ? await navigator.share({files: [cardFile], text: `${text}\n${url}`}) : await navigator.share({text, url}); $('shareDlg').close(); }
-  catch (e) { if (e.name !== 'AbortError') toast("Sharing didn't work. Try Save image instead."); }
+  catch (e) { if (e.name !== 'AbortError') toast(T.shareFail); }
 };
 $('shareSave').onclick = () => { const a = document.createElement('a'); a.href = $('card').dataset.url; a.download = cardFile.name; a.click(); };
-$('shareCopy').onclick = async () => { try { await navigator.clipboard.writeText(`${shareText()}\n${siteUrl()}`); $('shareDlg').close(); toast('Text copied'); } catch { toast("Copying isn't allowed in this browser"); } };
+$('shareCopy').onclick = async () => { try { await navigator.clipboard.writeText(`${shareText()}\n${siteUrl()}`); $('shareDlg').close(); toast(T.copied); } catch { toast(T.noCopy); } };
+
+/* ───────────── Guess the year ───────────── */
+function yearChoices(s, day) {
+  const age = Math.max(1, day.year - s.year), set = new Set([s.year]);
+  for (let i = 0; set.size < 4 && i < 200; i++) {
+    const y = s.year + Math.round((Math.random() < .5 ? -1 : 1) * Math.max(1 + Math.random() * 6, age * (.12 + Math.random() * .5)));
+    if (y < day.year && y !== 0 && (y < 0) === (s.year < 0)) set.add(y);
+  }
+  return [...set].sort((a, b) => a - b);
+}
+function present(me, s, day, extra = {}) {
+  const turn = job, go = guess => { if (turn === job) showStory(me, s, day, {...extra, guess}); };
+  if (store.get().guess === false || kept.find(kept.id(s, day)) || store.get().seen === spotKey(me, day)) return go();
+  const hint = s.head.replace(/\d{3,4}/g, '····');
+  face({date: day.label, head: hint, lang: s.headLang || s.lang || 'en', sub: T.guessS, grid: true, acts: [...yearChoices(s, day).map(y => [yearText(y), () => go(y)]), [T.skip, () => go()]]});
+}
+const guessLine = (g, y) => g == null ? '' : g === y ? T.guessOk(yearText(g)) : T.guessNo(yearText(g), num(Math.abs(g - y)));
+
+/* ───────────── A story from a link ─────────────
+   The link names the story and the date, never where you are. The facts are read again from the source. */
+const params = () => new URLSearchParams(location.search);
+const goDay = (md, story, l) => { const q = new URLSearchParams(); if (md) q.set('date', md); if (story) { q.set('story', story); q.set('l', l); } const t = q.toString(); history.replaceState(null, '', location.pathname + (t ? '?' + t : '')); openedOn = dayOf().key; };
+async function byKey(key, day, l) {
+  if (/^Q\d+$/.test(key)) {
+    const e = (await entities([key], '|claims'))[key], val = c => c.mainsnak?.datavalue?.value, at = val((e?.claims?.P625 || []).find(c => c.rank !== 'deprecated' && val(c)) || {});
+    for (const [p, kind] of [['P585', 'event'], ['P1619', 'opened'], ['P571', 'began']]) for (const c of e?.claims?.[p] || []) {
+      const v = val(c), m = /^\+?(-?\d+)-(\d\d)-(\d\d)T/.exec(v?.time || '');
+      if (at && m && v.precision === 11 && c.rank !== 'deprecated' && m[2] === day.mm && m[3] === day.dd) return fromEntity(e, {id: key, kind, year: +m[1], lat: at.latitude, lon: at.longitude, score: 1});
+    }
+    return null;
+  }
+  const f = await feed(TEXT[l] && l !== 'hi' ? l : 'en', day);
+  return fromFeed(f, store.get().me || {lat: 0, lon: 0}, day, f.lang).find(s => keyOf(s) === key) || null;
+}
+async function openSent(key, l) {
+  const turn = ++job, day = dayOf(); leaveShelf(); clearMap();
+  face({date: day.label, head: T.sentH, sub: T.sentS, moving: true}); loadMap();
+  try {
+    const s = await byKey(key, day, l); if (turn !== job) return;
+    if (!s) return face({date: day.label, head: T.lost, sub: T.lostS, acts: [[T.mine, goToday]]});
+    s.key = key; s.complete = true; await enrich(s); if (turn !== job) return;
+    present(store.get().me || {lat: s.lat, lon: s.lon, none: true}, s, day, {sent: true});
+  } catch (e) {
+    if (turn !== job) return; console.warn(e);
+    face({date: day.label, head: T.fail, sub: T.check, acts: [[T.again, () => openSent(key, l)], [T.mine, goToday]]});
+  }
+}
+function goToday() { goDay(); leaveShelf(); scrollTo(0, 0); const me = store.get().me; me ? run(me) : (++job, clearMap(), showIntro()); }
+
+/* ───────────── Listen ───────────── */
+const speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? speechSynthesis : null; let talking = 0;
+function hush() { talking = 0; speech?.cancel(); for (const b of [$('listen'), $('listen2')]) b.setAttribute('aria-pressed', 'false'); $('listen').textContent = T.listen; }
+function speak() {
+  if (talking) return hush();
+  const {s, day} = current, voices = speech.getVoices(), has = l => !voices.length || voices.some(v => v.lang.toLowerCase().startsWith(l));
+  const hl = s.headLang || s.lang || 'en', parts = [[`${day.label} ${yearText(s.year)}.`, LANG], [s.head, hl]];
+  for (const p of $('body').children) for (const t of p.textContent.match(/[^.!?।]+[.!?।]*(?:\s|$)|.+$/g) || []) { // short pieces: some browsers stop after 15 seconds
+    const l = p.lang || LANG, z = parts[parts.length - 1]; z[1] === l && parts.length > 2 && z[0].length + t.length < 180 ? z[0] += t : parts.push([t, l]);
+  }
+  const say = parts.filter(([t, l]) => t.trim() && has(l)); if (!say.length) return toast(T.noVoice);
+  speech.cancel(); const mine = talking = Math.random();
+  for (const b of [$('listen'), $('listen2')]) b.setAttribute('aria-pressed', 'true'); $('listen').textContent = T.stop;
+  say.forEach(([t, l], i) => {
+    const u = new SpeechSynthesisUtterance(t.trim()); u.lang = {en: miles ? 'en-US' : 'en-GB', de: 'de-DE', hi: 'hi-IN'}[l] || l; u.rate = .96;
+    const v = voices.find(v => v.lang.toLowerCase().startsWith(l) && v.localService) || voices.find(v => v.lang.toLowerCase().startsWith(l)); if (v) u.voice = v;
+    u.onend = () => { if (i === say.length - 1 && talking === mine) hush(); }; u.onerror = () => { if (talking === mine) hush(); };
+    speech.speak(u);
+  });
+}
+$('listen').onclick = $('listen2').onclick = speak; speech?.getVoices(); if (!speech) $('listen').hidden = $('listen2').hidden = true;
+addEventListener('pagehide', () => speech?.cancel());
+
+/* ───────────── I stood here ───────────── */
+$('here').onclick = async () => {
+  const {s, id} = current; $('here').disabled = true;
+  try {
+    const p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, {enableHighAccuracy: true, timeout: 15000, maximumAge: 5000}) : no());
+    const d = km({lat: p.coords.latitude, lon: p.coords.longitude}, s), slack = Math.min(50, p.coords.accuracy || 0) / 1000;
+    if (current?.id !== id) return;
+    if (d > .1 + slack) return toast(T.far(distText(d)));
+    kept.edit(id, {stood: Date.now()}); scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}); marks(); navigator.vibrate?.([20, 60, 40]); toast(T.stamped); tilt.enter();
+  } catch { toast(T.gpsFail); } finally { $('here').disabled = false; }
+};
+/* The brass plate on the front and the engraving on the back */
+function marks() {
+  const {s, id} = current, all = kept.all(), i = all.findIndex(k => k.kid === id), k = all[i], line = (tag, t) => { const e = document.createElement(tag); e.textContent = t; return e; };
+  $('brass').hidden = !k?.stood; if (k?.stood) $('brass').textContent = T.stood(shortDate(k.stood));
+  $('here').hidden = !!k?.stood || !k || !(km(current.me, s) <= RADIUS_KM || current.me.none);
+  $('back').replaceChildren(...(k ? [line('b', T.no(i + 1)), line('p', T.inColl), line('p', T.unveiled(shortDate(k.at), k.place)), k.guess != null && line('p', guessLine(k.guess, s.year)), k.stood && line('p', T.stood(shortDate(k.stood)))].filter(Boolean) : []));
+  $('drop').hidden = !k;
+}
+$('drop').onclick = () => { if (!confirm(T.removeQ)) return; kept.drop(current.id); toast(T.removed); store.get().me || kept.all().length ? openShelf() : goToday(); };
+
+/* ───────────── Then and now ───────────── */
+let mineUrl = '';
+async function pair() {
+  const {s, id} = current, box = $('pair'); $('tn').hidden = !safeUrl(s.img); box.hidden = $('tnDel').hidden = true; $('tnAdd').textContent = T.tnAdd; $('tnS').hidden = false;
+  if (mineUrl) { URL.revokeObjectURL(mineUrl); mineUrl = ''; }
+  const k = kept.find(id); if (!k?.photo || !safeUrl(s.img)) return;
+  const blob = await pics.get(id).catch(() => null); if (!blob || current?.id !== id) return;
+  $('thenImg').src = s.img; $('nowImg').src = mineUrl = URL.createObjectURL(blob); $('nowTag').textContent = T.tnYou(shortDate(k.photo));
+  $('slide').value = 50; box.style.setProperty('--x', '50%'); box.hidden = $('tnDel').hidden = false; $('tnS').hidden = true; $('tnAdd').textContent = T.tnNew;
+}
+$('slide').oninput = e => $('pair').style.setProperty('--x', e.target.value + '%');
+$('tnAdd').onclick = () => $('tnFile').click();
+$('tnFile').onchange = async e => {
+  const f = e.target.files[0], id = current?.id; e.target.value = ''; if (!f || !id) return;
+  const url = URL.createObjectURL(f);
+  try {
+    const i = new Image(); i.src = url; await i.decode();
+    const q = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = i.naturalWidth * q; c.height = i.naturalHeight * q; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); // redrawn, so no location data stays inside
+    await pics.put(id, await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .85))); kept.edit(id, {photo: Date.now()});
+    if (current?.id === id) pair();
+  } catch (x) { console.warn(x); toast(T.tnFail); } finally { URL.revokeObjectURL(url); }
+};
+$('tnDel').onclick = async () => { const {id} = current; await pics.del(id).catch(() => {}); kept.edit(id, {photo: null}); if (current?.id === id) pair(); };
+
+/* ───────────── The shelf ───────────── */
+let tacks = [], front = -1, shelfTurn = 0;
+const inShelf = () => document.body.classList.contains('coll');
+function leaveShelf() { if (!inShelf()) return; shelfTurn++; document.body.classList.remove('coll'); $('shelf').hidden = true; tacks = []; clearMap(); dock(); }
+function dock() { const c = inShelf(); $('dToday').setAttribute('aria-current', String(!c && !location.search)); $('dDay').setAttribute('aria-current', String(!c && !!params().get('date') && !params().get('story'))); $('dColl').setAttribute('aria-current', String(c)); document.body.classList.toggle('intro', !store.get().me && !kept.all().length); }
+async function openShelf() {
+  const mine = ++shelfTurn, list = kept.all().reverse(); job++; shown++; current = null; hush(); clearInterval(spin); clearMap(); goDay();
+  document.body.classList.add('coll'); $('shelf').hidden = false; dock(); front = -1; scrollTo(0, 0);
+  $('shelfS').textContent = list.length ? T.collS(list.length, list.filter(k => k.stood).length, list.filter(k => k.guess === k.year).length) : T.empty;
+  $('rail').hidden = !list.length;
+  $('rail').replaceChildren(...list.map((k, i) => {
+    const li = document.createElement('li'), b = document.createElement('button'), put = (tag, t) => { const e = document.createElement(tag); e.textContent = t; b.append(e); return e; };
+    b.className = 'mini'; put('small', dayFrom(k.md).label); setYear(put('b', ''), k.year); put('span', k.head).lang = k.headLang || k.lang || 'en';
+    if (k.stood) { const m = put('em', ''); m.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-9"/></svg>'; m.title = T.stood(shortDate(k.stood)); }
+    b.onclick = e => i === front || !e.detail ? openKept(k) : slideTo(i); li.append(b); return li;
+  }));
+  $('rail').scrollLeft = 0; lean();
+  if (!await loadMap() || mine !== shelfTurn) return;
+  if (!list.length) return turnGlobe();
+  tacks = list.map((k, i) => {
+    const el = document.createElement('button'), b = document.createElement('b'), n = document.createElement('i'); el.className = 'pin tack'; b.textContent = yearText(k.year); el.append(b, n); el.setAttribute('aria-label', `${yearText(k.year)}, ${k.spot}`);
+    el.onclick = () => slideTo(i); pins.push(new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat([k.lon, k.lat]).addTo(map)); return el;
+  });
+  const box = new maplibregl.LngLatBounds(); list.forEach(k => box.extend([k.lon, k.lat]));
+  const pad4 = {top: 120, left: 60, right: 60, bottom: 390 > innerHeight * .55 ? innerHeight * .55 : 390};
+  map.setPadding({top: 0, left: 0, right: 0, bottom: 0});
+  const cam = map.cameraForBounds(box, {padding: pad4, maxZoom: 11, pitch: 0, bearing: 0});
+  const to = {center: cam?.center || box.getCenter(), zoom: Math.max(.6, cam?.zoom ?? 1), pitch: 0, bearing: 0}; calm ? map.jumpTo(to) : map.flyTo({...to, duration: 1800});
+  mark();
+}
+const slideTo = i => { const li = $('rail').children[i]; $('rail').scrollTo({left: li.offsetLeft + li.offsetWidth / 2 - $('rail').clientWidth / 2, behavior: calm ? 'auto' : 'smooth'}); };
+const mark = () => tacks.forEach((t, i) => { t.classList.toggle('on', i === front); t.style.zIndex = i === front ? 5 : ''; });
+/* Neighbours turn away like records in a rack */
+function lean() {
+  const r = $('rail'), mid = r.scrollLeft + r.clientWidth / 2; let best = -1, near = 1e9;
+  [...r.children].forEach((li, i) => {
+    const k = (li.offsetLeft + li.offsetWidth / 2 - mid) / li.offsetWidth, a = Math.abs(k), c = Math.max(-1, Math.min(1, k)); if (a < near) { near = a; best = i; }
+    li.firstChild.style.setProperty('--t', calm ? 'none' : `translateX(${-c * 16}px) translateZ(${-Math.min(1.6, a) * 90}px) rotateY(${-c * 48}deg)`);
+  });
+  if (best !== front) { front = best; mark(); }
+}
+let leanRaf = 0, flyT; $('rail').addEventListener('scroll', () => {
+  cancelAnimationFrame(leanRaf); leanRaf = requestAnimationFrame(lean); clearTimeout(flyT);
+  flyT = setTimeout(() => { const k = inShelf() && kept.all().reverse()[front]; if (k && map && tacks.length > 1) map.easeTo({center: [k.lon, k.lat], zoom: Math.max(map.getZoom(), 3), offset: [0, -innerHeight * .2], duration: calm ? 0 : 1100}); }, 220);
+}, {passive: true});
+const dayFrom = md => mk(new Date(2024, +md.slice(0, 2) - 1, +md.slice(3)), new Date().getFullYear());
+function openKept(k) { leaveShelf(); job++; scrollTo(0, 0); showStory(store.get().me || {lat: k.lat, lon: k.lon, none: true}, {...k, complete: true}, dayFrom(k.md), {old: true}); }
+
+/* ───────────── Any day, and settings ───────────── */
+for (let d = 1; d < 32; d++) $('dayD').append(new Option(d, d));
+for (let m = 0; m < 12; m++) $('dayM').append(new Option(new Date(2024, m, 1).toLocaleString(T.loc, {month: 'long'}), m + 1));
+const fitDays = () => { const n = new Date(2024, $('dayM').value, 0).getDate(); [...$('dayD').options].forEach((o, i) => o.hidden = o.disabled = i >= n); if (+$('dayD').value > n) $('dayD').value = n; };
+$('dayM').onchange = fitDays;
+const openDay = (m, d) => { $('dayDlg').close(); leaveShelf(); scrollTo(0, 0); const n = new Date(); goDay(m === n.getMonth() + 1 && d === n.getDate() ? '' : `${pad(m)}-${pad(d)}`); const me = store.get().me; me ? run(me) : openSearch(); };
+$('dayGo').onclick = () => openDay(+$('dayM').value, +$('dayD').value);
+$('dayRnd').onclick = () => { const d = new Date(2024, 0, 1 + Math.floor(Math.random() * 366)); openDay(d.getMonth() + 1, d.getDate()); };
+$('dDay').onclick = () => { const d = dayOf(); $('dayM').value = +d.mm; $('dayD').value = +d.dd; fitDays(); $('dayDlg').showModal(); };
+$('dToday').onclick = goToday; $('dColl').onclick = openShelf;
+$('dSet').onclick = () => { $('guessOn').checked = store.get().guess !== false; $('setDlg').showModal(); };
+$('guessOn').onchange = e => store.set({guess: e.target.checked});
+for (const b of document.querySelectorAll('.langs button')) { b.setAttribute('aria-pressed', String(b.lang === LANG)); b.onclick = () => { if (b.lang !== LANG) { store.set({lang: b.lang, seen: ''}); location.reload(); } }; }
+if (T.aboutHtml) addEventListener('DOMContentLoaded', () => { const [a, b] = T.aboutHtml.split('|'); document.querySelector('#aboutapp .cover p').outerHTML = a; const t = document.querySelector('#aboutapp .txt'), sig = t.querySelector('.sig'); t.innerHTML = b; sig.textContent = T.by; t.append(sig); });
+
+let openedOn = dayOf().key;
 
 /* Countdown to the next unveiling */
 function tick() {
   const n = new Date(), m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000), h = Math.floor(m / 60);
-  $('next').textContent = `Next unveiling in ${h ? `${h} h ` : ''}${m % 60} min`;
+  $('next').textContent = T.next(h, m % 60);
   if (!document.hidden) newDay();
 }
 setInterval(tick, 20000);
@@ -968,20 +1516,22 @@ setInterval(tick, 20000);
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
 const installed = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
 let ask = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('keepText').textContent = 'Keep Once Here a tap away.'; $('keepBtn').hidden = $('keep').hidden = false; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('keepText').textContent = T.keep; $('keepBtn').hidden = $('keep').hidden = false; });
 $('keepBtn').onclick = async () => { ask.prompt(); const {outcome} = await ask.userChoice; if (outcome === 'accepted') $('keep').hidden = true; };
-if (!installed && /iPhone|iPad/.test(navigator.userAgent)) { $('keepText').textContent = 'To keep Once Here on your home screen, tap the browser\'s share button, then Add to Home Screen.'; $('keep').hidden = false; }
+if (!installed && /iPhone|iPad/.test(navigator.userAgent)) { $('keepText').textContent = T.keepIos; $('keep').hidden = false; }
 
 /* A new day while the tab stays open; or you have moved since last time */
-let openedOn = dayOf().key;
-function newDay() { const k = dayOf().key; if (k === openedOn) return; openedOn = k; const me = store.get().me; me ? run(me) : showIntro(); }
+
+function newDay() { const k = dayOf().key; if (k === openedOn) return; openedOn = k; if (inShelf()) return; const me = store.get().me; me ? run(me) : showIntro(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 tick();
 let rz; let lastW = innerWidth;
-addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => current ? drawMap(current.me, current.s, true) : spinning && turnGlobe(), 300); });
+addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => inShelf() ? lean() : current ? drawMap(current.me, current.s, true) : spinning && turnGlobe(), 300); });
 
+$('sentBtn').onclick = goToday;
 (async () => {
-  const me = store.get().me;
+  const q = params(), me = store.get().me; dock();
+  if (q.get('story')) { if (me) { $('placeName').textContent = me.name || T.nearYou; $('placeBtn').hidden = false; } return openSent(q.get('story'), q.get('l') || 'en'); }
   if (!me || !isFinite(me.lat)) return showIntro();
   run(me);
   if (me.gps) try {
@@ -1019,8 +1569,8 @@ html:has(#aboutapp:popover-open){overflow:hidden}
 <div class="cover"><h2 id="aboutapp-t">Once Here</h2><p>One true story a day: something that happened on today’s date, as close as possible to where you are.</p></div>
 <div class="txt"><h3>Why we built it</h3><p>We walk past history every day without noticing. We wanted a small daily surprise that makes your own surroundings more interesting, without another endless feed.</p>
 <h3>The problem it solves</h3><p>History apps give you long lists about faraway places. Once Here picks a single story that is about today and about here, and shows you the way to it.</p>
-<h3>How to use it</h3><ol><li><strong>Share where you are</strong><span>Tap <b>Use my location</b>, or choose a city.</span></li><li><strong>Unveil the story</strong><span>The curtain opens and shows what happened, and how long ago.</span></li><li><strong>Go and see it</strong><span><b>Take me there</b> opens the way on a map.</span></li><li><strong>Come back tomorrow</strong><span>There is a new story every day. Add the app to your home screen to find it quickly.</span></li></ol>
-<h3>Good to know</h3><p class="small">Stories come from Wikipedia and Wikidata. If nothing happened close by on this date, the story can be from further away. Your location stays on your device and is rounded to about 1 km before we search with it.</p>
+<h3>How to use it</h3><ol><li><strong>Share where you are</strong><span>Tap <b>Use my location</b>, or choose a city.</span></li><li><strong>Guess the year</strong><span>You get one try, then the curtain opens.</span></li><li><strong>Turn the plaque</strong><span>Drag it sideways to spin it. Your own record is engraved on the back.</span></li><li><strong>Go and see it</strong><span><b>Take me there</b> opens the way on a map. Once there, tap <b>I'm here</b> to earn the stamp.</span></li><li><strong>Build your collection</strong><span>Every plaque stands in your <b>Collection</b> and on the globe.</span></li></ol>
+<h3>Good to know</h3><p class="small">Stories come from Wikipedia and Wikidata. If nothing happened close by on this date, the story can be from further away. Your location is rounded to about 1 km before we search with it. Your collection and photos stay on this device, so clearing your browser data removes them.</p>
 <p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
 </body>
 </html>

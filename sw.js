@@ -37,5 +37,5 @@ self.addEventListener('fetch', e => {
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') e.respondWith(page(request));
   else if (u.startsWith(LIB) || u.startsWith(self.registration.scope + 'icons/')) e.respondWith(saved(request, SHELL));
-  else if (request.destination === 'image' && u.startsWith('https://upload.wikimedia.org/')) e.respondWith(saved(request, PHOTOS, 5));
+  else if (request.destination === 'image' && u.startsWith('https://upload.wikimedia.org/')) e.respondWith(saved(request, PHOTOS, 40));
 });
